@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ishaan Roshan — Creative Developer</title>
-  <meta name="description" content="Official personal website of Ishaan Roshan — Creative Developer crafting kinetic interfaces, real-time web graphics, and experimental digital experiences." />
+  <meta name="description" content="Official personal website of Ishaan Roshan — 15-year-old creative developer building experimental web interfaces, kinetic typography, and real-time visual systems." />
   <meta name="author" content="Ishaan Roshan" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://s0u1ls.github.io/ishaan-roshan/" />
@@ -12,7 +12,7 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Ishaan Roshan — Creative Developer" />
-  <meta property="og:description" content="Official personal website of Ishaan Roshan. Experimental interfaces, kinetic typography, and interactive web engineering." />
+  <meta property="og:description" content="Official personal website of Ishaan Roshan. Experimental interfaces, kinetic typography, and real-time motion architecture." />
   <meta property="og:url" content="https://s0u1ls.github.io/ishaan-roshan/" />
   <meta property="profile:first_name" content="Ishaan" />
   <meta property="profile:last_name" content="Roshan" />
@@ -20,7 +20,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ishaan Roshan — Creative Developer" />
-  <meta name="twitter:description" content="Official personal website of Ishaan Roshan. Experimental interfaces, kinetic typography, and interactive web engineering." />
+  <meta name="twitter:description" content="Official personal website of Ishaan Roshan. Experimental interfaces, kinetic typography, and real-time motion architecture." />
 
   <!-- Structured Data (JSON-LD) for Google Search -->
   <script type="application/ld+json">
@@ -38,7 +38,6 @@
   }
   </script>
 
-  <!-- Editorial & Monospace Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
@@ -46,20 +45,21 @@
   <style>
     :root {
       --bg: #070707;
-      --bg-elevated: #0c0c0f;
+      --bg-panel: #0b0b0d;
       --fg: #eceae4;
-      --fg-muted: #8a8882;
-      --fg-dim: #4d4b46;
+      --fg-muted: #8b8881;
+      --fg-dim: #46443f;
       --accent: #8b5cf6;
       --accent-bright: #a78bfa;
-      --accent-glow: rgba(139, 92, 246, 0.28);
-      --border: rgba(236, 234, 228, 0.12);
-      --border-strong: rgba(236, 234, 228, 0.28);
+      --accent-soft: rgba(139, 92, 246, 0.14);
+      --border: rgba(236, 234, 228, 0.11);
+      --border-strong: rgba(236, 234, 228, 0.26);
       --font-display: 'Syne', sans-serif;
       --font-serif: 'Instrument Serif', serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --pad-x: clamp(20px, 4.2vw, 60px);
     }
 
     *, *::before, *::after {
@@ -69,16 +69,15 @@
     }
 
     html {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--fg);
       scroll-behavior: smooth;
-      font-size: 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--fg);
       font-family: var(--font-sans);
       line-height: 1.5;
@@ -91,33 +90,29 @@
       color: #070707;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* Subtle Film Grain Overlay */
-    .grain-overlay {
+    /* Subtle Animated Film Grain */
+    .grain {
       position: fixed;
       inset: -50%;
       width: 200%;
       height: 200%;
-      pointer-events: none;
       z-index: 90;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      animation: grainShift 8s steps(6) infinite;
+      pointer-events: none;
+      opacity: 0.042;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      animation: grainDance 7s steps(6) infinite;
     }
 
-    @keyframes grainShift {
+    @keyframes grainDance {
       0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-2%, 1%); }
-      40% { transform: translate(1%, -2%); }
-      60% { transform: translate(-1%, 2%); }
-      80% { transform: translate(2%, -1%); }
+      25% { transform: translate(-1.5%, 1.5%); }
+      50% { transform: translate(1.5%, -1%); }
+      75% { transform: translate(-1%, -1.5%); }
     }
 
-    /* Top Scroll Progress Hairline */
+    /* Ultra-Thin Scroll Rail */
     .scroll-rail {
       position: fixed;
       top: 0;
@@ -125,138 +120,140 @@
       right: 0;
       height: 2px;
       z-index: 100;
-      background: rgba(236, 234, 228, 0.06);
+      background: rgba(236, 234, 228, 0.05);
       pointer-events: none;
     }
 
-    .scroll-rail__fill {
+    .scroll-rail__bar {
       height: 100%;
       width: 0%;
       background: var(--accent-bright);
-      box-shadow: 0 0 12px var(--accent);
-      transform-origin: left center;
+      box-shadow: 0 0 14px var(--accent);
     }
 
-    /* Custom Cursor (Fine Pointer Only) */
+    /* Custom Precision Cursor */
     .cursor-dot,
-    .cursor-ring {
+    .cursor-reticle {
       position: fixed;
       top: 0;
       left: 0;
       pointer-events: none;
       z-index: 200;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
 
     .cursor-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       background: var(--accent-bright);
       transform: translate(-50%, -50%);
     }
 
-    .cursor-ring {
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(236, 234, 228, 0.4);
+    .cursor-reticle {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(236, 234, 228, 0.35);
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
       font-size: 9px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--fg);
-      transition: width 0.28s var(--ease-out), height 0.28s var(--ease-out), border-color 0.28s ease, background 0.28s ease, opacity 0.25s ease;
+      transition: width 0.28s var(--ease-expo), height 0.28s var(--ease-expo), border-color 0.25s ease, background 0.25s ease, opacity 0.22s ease;
     }
 
-    .cursor-ring.is-active {
-      width: 68px;
-      height: 68px;
+    .cursor-reticle.is-active {
+      width: 64px;
+      height: 64px;
       border-color: var(--accent-bright);
       background: rgba(139, 92, 246, 0.12);
     }
 
-    .cursor-ring.is-preview {
-      width: 84px;
-      height: 84px;
+    .cursor-reticle.is-stage {
+      width: 86px;
+      height: 86px;
       border-color: var(--accent-bright);
-      background: rgba(7, 7, 7, 0.72);
+      background: rgba(7, 7, 7, 0.78);
     }
 
     @media (hover: none), (pointer: coarse) {
-      .cursor-dot, .cursor-ring { display: none !important; }
+      .cursor-dot, .cursor-reticle { display: none !important; }
     }
 
-    /* Navigation Bar */
+    /* Fixed Architectural Topbar */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 60;
+      z-index: 70;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 20px clamp(20px, 4vw, 56px);
+      padding: 22px var(--pad-x);
       border-bottom: 1px solid transparent;
-      transition: background 0.4s ease, border-color 0.4s ease, padding 0.4s var(--ease-out);
+      transition: background 0.35s ease, border-color 0.35s ease, padding 0.35s var(--ease-expo);
     }
 
     .topbar.is-scrolled {
-      background: rgba(7, 7, 7, 0.88);
+      background: rgba(7, 7, 7, 0.9);
       border-bottom-color: var(--border);
       padding-top: 14px;
       padding-bottom: 14px;
     }
 
-    .topbar__brand {
+    .brand {
+      justify-self: start;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      justify-self: start;
     }
 
-    .status-pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+    .brand__dot {
+      width: 6px;
+      height: 6px;
       background: var(--accent-bright);
       box-shadow: 0 0 10px var(--accent);
-      animation: pulseGlow 2.4s ease-in-out infinite;
+      animation: statusBlink 2.6s ease-in-out infinite;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    .topbar__meta {
+    .topbar__telemetry {
       justify-self: center;
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.16em;
-      color: var(--fg-muted);
       text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .topbar__telemetry span {
+      color: var(--accent-bright);
     }
 
     .topbar__nav {
       justify-self: end;
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2vw, 28px);
+      gap: clamp(16px, 2.2vw, 32px);
     }
 
-    .nav-link {
+    .nav-item {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--fg-muted);
       padding: 6px 2px;
@@ -264,7 +261,7 @@
       transition: color 0.25s ease;
     }
 
-    .nav-link::after {
+    .nav-item::after {
       content: '';
       position: absolute;
       left: 0;
@@ -274,31 +271,36 @@
       background: var(--accent-bright);
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.35s var(--ease-out);
+      transition: transform 0.35s var(--ease-expo);
     }
 
-    .nav-link:hover {
-      color: var(--fg);
+    .nav-item:hover { color: var(--fg); }
+    .nav-item:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* HeroCraft Pinned 360° Artifact (mode="fixed", stop-before="#craft") */
+    herocraft-artifact {
+      position: fixed;
+      right: clamp(16px, 4vw, 60px);
+      bottom: 10vh;
+      z-index: 35;
+      pointer-events: none;
+      display: block;
+      transition: opacity 0.4s ease;
     }
 
-    .nav-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    /* Hero Section — HeroCraft Stage */
+    /* ACT I: HERO */
     .hero {
       position: relative;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(92px, 12vh, 132px) clamp(20px, 4vw, 56px) clamp(28px, 4vh, 44px);
+      padding: clamp(92px, 12vh, 130px) var(--pad-x) clamp(26px, 4vh, 42px);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
 
-    #hero-canvas {
+    #hero-atmosphere-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -307,284 +309,271 @@
       pointer-events: none;
     }
 
-    .hero__atmosphere {
+    .hero__lighting {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(60% 48% at 78% 22%, rgba(139, 92, 246, 0.14) 0%, rgba(139, 92, 246, 0.03) 45%, transparent 75%),
-        radial-gradient(45% 40% at 15% 85%, rgba(139, 92, 246, 0.07) 0%, transparent 70%);
+        radial-gradient(52% 45% at 82% 28%, rgba(139, 92, 246, 0.17) 0%, rgba(139, 92, 246, 0.03) 48%, transparent 76%),
+        radial-gradient(40% 35% at 12% 82%, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
     }
 
-    .hero__meta-row {
+    .hero__header-grid {
       position: relative;
       z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
       border-top: 1px solid var(--border);
       padding-top: 16px;
     }
 
-    .meta-block {
+    .meta-cell {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--fg-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .meta-block strong {
+    .meta-cell strong {
+      display: block;
       color: var(--fg);
       font-weight: 500;
     }
 
-    .meta-tag {
-      color: var(--accent-bright);
-    }
+    .meta-cell .v { color: var(--accent-bright); }
 
-    /* Oversized Editorial Typography + HeroCraft Staggered Entrance */
-    .hero__center {
+    .meta-cell--center { text-align: center; }
+    .meta-cell--right { text-align: right; }
+
+    /* Oversized Editorial Typography + HeroCraft Staggered Blur-Up */
+    .hero__stage {
       position: relative;
       z-index: 10;
       margin: auto 0;
-      padding: clamp(28px, 6vh, 64px) 0;
+      padding: clamp(24px, 5vh, 52px) 0;
+      max-width: 78vw;
     }
 
-    .hero__kicker {
+    .hero__eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--accent-bright);
-      margin-bottom: 18px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
+      margin-bottom: 20px;
       opacity: 0;
-      animation: dcBlurUp 0.9s var(--ease-out) 0.1s forwards;
+      animation: dcBlurUp 0.9s var(--ease-expo) 0.08s forwards;
     }
 
-    .hero__kicker::before {
+    .hero__eyebrow::before {
       content: '';
-      width: 32px;
+      width: 28px;
       height: 1px;
       background: var(--accent-bright);
     }
 
-    .hero__headline {
+    .hero__title {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(3.6rem, 11.4vw, 11.5rem);
-      line-height: 0.87;
-      letter-spacing: -0.045em;
+      font-size: clamp(3.5rem, 11.2vw, 11.4rem);
+      line-height: 0.86;
+      letter-spacing: -0.048em;
       text-transform: uppercase;
       color: var(--fg);
-      will-change: transform;
     }
 
-    .hero__line {
+    .hero__row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0 0.18em;
     }
 
-    .hero__line--offset {
-      padding-left: clamp(0px, 8vw, 140px);
+    .hero__row--shifted {
+      padding-left: clamp(0px, 7.5vw, 130px);
     }
 
     .hero__word {
       display: inline-block;
-      animation: dcWord 0.95s var(--ease-out) both;
+      animation: dcWord 0.95s var(--ease-expo) both;
     }
 
-    .hero__word--d1 { animation-delay: 0.15s; }
-    .hero__word--d2 { animation-delay: 0.28s; }
-    .hero__word--d3 { animation-delay: 0.42s; }
+    .hero__word--1 { animation-delay: 0.14s; }
+    .hero__word--2 { animation-delay: 0.26s; }
 
-    .hero__serif-accent {
+    .hero__serif-tag {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
       text-transform: lowercase;
-      font-size: clamp(2.1rem, 4.8vw, 4.6rem);
+      font-size: clamp(1.9rem, 4.4vw, 4.3rem);
       letter-spacing: -0.02em;
       color: var(--fg-muted);
-      margin-left: clamp(8px, 1.5vw, 24px);
-      animation: dcBlurUp 1s var(--ease-out) 0.52s both;
+      margin-left: clamp(10px, 1.8vw, 28px);
+      animation: dcBlurUp 1s var(--ease-expo) 0.44s both;
     }
 
     @keyframes dcBlurUp {
-      from { filter: blur(12px); opacity: 0; transform: translateY(24px); }
+      from { filter: blur(12px); opacity: 0; transform: translateY(22px); }
       to { filter: blur(0px); opacity: 1; transform: translateY(0); }
     }
 
     @keyframes dcWord {
-      0% { filter: blur(14px); opacity: 0; transform: translateY(58px); }
-      55% { filter: blur(4px); opacity: 0.7; transform: translateY(-4px); }
+      0% { filter: blur(14px); opacity: 0; transform: translateY(56px); }
+      55% { filter: blur(4px); opacity: 0.72; transform: translateY(-4px); }
       100% { filter: blur(0px); opacity: 1; transform: translateY(0); }
     }
 
-    /* Asymmetric Bottom Strip of Hero */
-    .hero__bottom {
+    /* Hero Bottom Asymmetric Bar */
+    .hero__footer {
       position: relative;
       z-index: 10;
       display: grid;
-      grid-template-columns: 1.1fr 1fr auto;
-      gap: clamp(20px, 3vw, 48px);
+      grid-template-columns: 1.15fr 1fr auto;
+      gap: clamp(20px, 3vw, 44px);
       align-items: end;
       border-top: 1px solid var(--border);
       padding-top: 22px;
-      animation: dcBlurUp 1s var(--ease-out) 0.55s both;
+      animation: dcBlurUp 1s var(--ease-expo) 0.52s both;
     }
 
-    .hero__intro {
-      font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+    .hero__bio {
+      font-size: clamp(0.95rem, 1.1vw, 1.08rem);
       color: var(--fg-muted);
-      max-width: 46ch;
       font-weight: 300;
-      line-height: 1.55;
+      line-height: 1.6;
+      max-width: 46ch;
     }
 
-    .hero__intro strong {
+    .hero__bio strong {
       color: var(--fg);
       font-weight: 500;
     }
 
-    .hero__actions {
+    .hero__cta-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      justify-self: start;
     }
 
-    .btn-magnetic {
+    .btn-mag {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 13px 22px;
+      border: 1px solid var(--border-strong);
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      border: 1px solid var(--border-strong);
       color: var(--fg);
-      background: transparent;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s var(--ease-out);
-      cursor: pointer;
+      transition: color 0.3s ease, border-color 0.3s ease;
     }
 
-    .btn-magnetic::before {
+    .btn-mag::before {
       content: '';
       position: absolute;
       inset: 0;
       background: var(--accent);
-      transform: translateY(101%);
-      transition: transform 0.38s var(--ease-out);
+      transform: translateY(102%);
+      transition: transform 0.38s var(--ease-expo);
       z-index: -1;
     }
 
-    .btn-magnetic:hover {
+    .btn-mag:hover {
       border-color: var(--accent-bright);
       color: #070707;
     }
 
-    .btn-magnetic:hover::before {
-      transform: translateY(0%);
-    }
+    .btn-mag:hover::before { transform: translateY(0); }
 
-    .btn-magnetic--ghost {
+    .btn-mag--muted {
       border-color: var(--border);
       color: var(--fg-muted);
     }
 
-    .btn-magnetic--ghost::before {
-      background: var(--fg);
-    }
+    .btn-mag--muted::before { background: var(--fg); }
+    .btn-mag--muted:hover { border-color: var(--fg); color: #070707; }
 
-    .btn-magnetic--ghost:hover {
-      border-color: var(--fg);
-      color: #070707;
-    }
-
-    /* Sophisticated Scroll Indicator */
-    .scroll-indicator {
+    /* Scroll Indicator */
+    .scroll-cue {
       display: flex;
       align-items: center;
       gap: 14px;
-      justify-self: end;
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--fg-muted);
     }
 
-    .scroll-indicator__track {
+    .scroll-cue__bar {
       width: 1px;
-      height: 48px;
+      height: 46px;
       background: var(--border);
       position: relative;
       overflow: hidden;
     }
 
-    .scroll-indicator__track::after {
+    .scroll-cue__bar::after {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 18px;
+      height: 16px;
       background: var(--accent-bright);
-      animation: scrollDrop 1.8s var(--ease-out) infinite;
+      animation: scrollPulse 1.8s var(--ease-expo) infinite;
     }
 
-    @keyframes scrollDrop {
+    @keyframes scrollPulse {
       0% { transform: translateY(-100%); opacity: 0; }
       35% { opacity: 1; }
-      100% { transform: translateY(300%); opacity: 0; }
+      100% { transform: translateY(310%); opacity: 0; }
     }
 
-    /* Section Headers */
-    .section-band {
-      padding: clamp(72px, 11vh, 136px) clamp(20px, 4vw, 56px);
+    /* Section Foundations */
+    .band {
+      padding: clamp(76px, 11vh, 140px) var(--pad-x);
       border-bottom: 1px solid var(--border);
       position: relative;
     }
 
-    .section-head {
+    .band__head {
       display: grid;
       grid-template-columns: auto 1fr auto;
-      align-items: baseline;
       gap: 24px;
-      padding-bottom: 28px;
+      align-items: baseline;
+      padding-bottom: 26px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: clamp(40px, 6vh, 72px);
+      margin-bottom: clamp(44px, 7vh, 84px);
     }
 
-    .section-head__num {
+    .band__num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.16em;
       color: var(--accent-bright);
     }
 
-    .section-head__title {
+    .band__title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 4.25rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 4.8vw, 4.5rem);
+      letter-spacing: -0.035em;
+      line-height: 0.94;
       text-transform: uppercase;
-      line-height: 0.95;
     }
 
-    .section-head__title em {
+    .band__title em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
@@ -592,7 +581,7 @@
       color: var(--fg-muted);
     }
 
-    .section-head__note {
+    .band__sub {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.14em;
@@ -601,101 +590,96 @@
       text-align: right;
     }
 
-    /* Projects — Dominant Full-Width Alternating Editorial Showcases */
-    .projects-list {
+    /* ACT II: DOMINANT ALTERNATING PROJECT SHOWCASES */
+    .showcase-stack {
       display: flex;
       flex-direction: column;
-      gap: clamp(64px, 10vh, 124px);
+      gap: clamp(68px, 10vh, 132px);
     }
 
-    .project-row {
+    .showcase {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: clamp(24px, 3vw, 48px);
+      gap: clamp(24px, 3.2vw, 52px);
       align-items: center;
-      padding-bottom: clamp(48px, 7vh, 88px);
+      padding-bottom: clamp(56px, 8vh, 96px);
       border-bottom: 1px solid var(--border);
+      position: relative;
     }
 
-    .project-row:last-child {
+    .showcase:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .project-row__stage {
+    .showcase__visual {
       grid-column: 1 / 8;
       position: relative;
       aspect-ratio: 16 / 10;
-      background: var(--bg-elevated);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       overflow: hidden;
-      transition: border-color 0.45s ease;
+      transition: border-color 0.4s ease;
     }
 
-    .project-row__info {
+    .showcase__body {
       grid-column: 8 / 13;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* Alternating Even Rows */
-    .project-row--reverse .project-row__stage {
+    .showcase--flip .showcase__visual {
       grid-column: 6 / 13;
       order: 2;
     }
 
-    .project-row--reverse .project-row__info {
+    .showcase--flip .showcase__body {
       grid-column: 1 / 6;
       order: 1;
     }
 
-    .project-stage__canvas {
+    .showcase__canvas {
       width: 100%;
       height: 100%;
       display: block;
-      transition: transform 0.8s var(--ease-out);
+      transition: transform 0.85s var(--ease-expo);
     }
 
-    .project-row:hover .project-row__stage {
+    .showcase:hover .showcase__visual {
       border-color: var(--accent-bright);
     }
 
-    .project-row:hover .project-stage__canvas {
-      transform: scale(1.03);
+    .showcase:hover .showcase__canvas {
+      transform: scale(1.025);
     }
 
-    /* Corner Architectural Reticles */
-    .reticle {
+    /* Project-specific corner reticles & live coordinate HUD */
+    .corner {
       position: absolute;
       width: 12px;
       height: 12px;
-      border-color: var(--accent-bright);
       border-style: solid;
+      border-color: var(--accent-bright);
       opacity: 0;
-      transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
       pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-expo);
       z-index: 4;
     }
+    .corner--tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; transform: translate(-5px, -5px); }
+    .corner--tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; transform: translate(5px, -5px); }
+    .corner--bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; transform: translate(-5px, 5px); }
+    .corner--br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; transform: translate(5px, 5px); }
 
-    .reticle--tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; transform: translate(-4px, -4px); }
-    .reticle--tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; transform: translate(4px, -4px); }
-    .reticle--bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; transform: translate(-4px, 4px); }
-    .reticle--br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; transform: translate(4px, 4px); }
+    .showcase:hover .corner { opacity: 1; transform: translate(0, 0); }
 
-    .project-row:hover .reticle {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-
-    .project-stage__hud {
+    .showcase__hud {
       position: absolute;
       left: 16px;
       right: 16px;
       bottom: 14px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
@@ -705,7 +689,7 @@
       z-index: 3;
     }
 
-    .project-meta {
+    .showcase__meta {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -716,34 +700,29 @@
       color: var(--fg-muted);
     }
 
-    .project-meta__index {
+    .showcase__idx {
       color: var(--accent-bright);
       font-weight: 500;
     }
 
-    .project-title {
+    .showcase__title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.6vw, 3.35rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 0.94;
+      font-size: clamp(2rem, 3.8vw, 3.5rem);
+      letter-spacing: -0.032em;
+      line-height: 0.93;
       text-transform: uppercase;
-      transition: color 0.3s ease;
     }
 
-    .project-row:hover .project-title {
-      color: #ffffff;
-    }
-
-    .project-subtitle {
+    .showcase__tagline {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+      font-size: clamp(1.25rem, 1.8vw, 1.65rem);
       color: var(--fg-muted);
       line-height: 1.2;
     }
 
-    .project-desc {
+    .showcase__desc {
       font-size: 0.96rem;
       color: var(--fg-muted);
       font-weight: 300;
@@ -751,14 +730,14 @@
       max-width: 44ch;
     }
 
-    .project-specs {
+    .showcase__tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
-    .spec-chip {
+    .tag-spec {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.12em;
@@ -769,38 +748,62 @@
       transition: border-color 0.25s ease, color 0.25s ease;
     }
 
-    .project-row:hover .spec-chip {
-      border-color: rgba(139, 92, 246, 0.4);
+    .showcase:hover .tag-spec {
+      border-color: rgba(139, 92, 246, 0.42);
       color: var(--fg);
     }
 
-    /* Craft & Capabilities — HeroCraft Act II */
-    .craft-layout {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: clamp(32px, 5vw, 72px);
-      align-items: start;
+    /* Atmospheric Horizon Seam (HeroCraft Act Transition before #craft) */
+    .horizon-seam {
+      position: relative;
+      height: clamp(160px, 24vh, 260px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 24px var(--pad-x);
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(65% 120% at 50% 100%, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0.03) 48%, transparent 78%);
+      overflow: hidden;
     }
 
-    .craft-manifesto {
-      position: sticky;
-      top: 104px;
+    .horizon-seam__label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
     }
 
-    .craft-manifesto__quote {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.4vw, 3.1rem);
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-      color: var(--fg);
-      margin-bottom: 24px;
-    }
-
-    .craft-manifesto__quote em {
+    .horizon-seam__label span {
       color: var(--accent-bright);
     }
 
-    .craft-manifesto__copy {
+    /* ACT III: CRAFT & CAPABILITIES */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(32px, 5vw, 76px);
+      align-items: start;
+    }
+
+    .craft-sticky {
+      position: sticky;
+      top: 106px;
+    }
+
+    .craft-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      margin-bottom: 22px;
+    }
+
+    .craft-quote em {
+      color: var(--accent-bright);
+    }
+
+    .craft-copy {
       font-size: 0.96rem;
       color: var(--fg-muted);
       font-weight: 300;
@@ -808,42 +811,42 @@
       max-width: 42ch;
     }
 
-    .craft-list {
+    .craft-rows {
       border-top: 1px solid var(--border);
     }
 
-    .craft-item {
-      border-bottom: 1px solid var(--border);
-      padding: 28px 0;
+    .craft-row {
       display: grid;
-      grid-template-columns: 64px 1fr auto;
+      grid-template-columns: 56px 1fr auto;
       gap: 16px 24px;
       align-items: baseline;
-      transition: padding-left 0.35s var(--ease-out), border-color 0.35s ease;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.35s var(--ease-expo), border-color 0.35s ease;
     }
 
-    .craft-item:hover {
+    .craft-row:hover {
       padding-left: 14px;
       border-bottom-color: var(--accent-bright);
     }
 
-    .craft-item__num {
+    .craft-row__num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.14em;
       color: var(--accent-bright);
     }
 
-    .craft-item__title {
+    .craft-row__title {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
       font-weight: 700;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
       text-transform: uppercase;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
-    .craft-item__desc {
+    .craft-row__desc {
       font-size: 0.93rem;
       color: var(--fg-muted);
       font-weight: 300;
@@ -851,7 +854,7 @@
       max-width: 50ch;
     }
 
-    .craft-item__tag {
+    .craft-row__tag {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
@@ -860,31 +863,29 @@
       transition: color 0.3s ease;
     }
 
-    .craft-item:hover .craft-item__tag {
-      color: var(--fg);
-    }
+    .craft-row:hover .craft-row__tag { color: var(--fg); }
 
-    /* Connect & Identity Footer */
-    .connect-band {
-      padding: clamp(80px, 12vh, 148px) clamp(20px, 4vw, 56px) 36px;
+    /* ACT IV: CONNECT & FOOTER */
+    .connect {
+      padding: clamp(80px, 12vh, 148px) var(--pad-x) 36px;
       position: relative;
       overflow: hidden;
     }
 
-    .connect-glow {
+    .connect__glow {
       position: absolute;
-      width: 620px;
-      height: 620px;
-      right: -140px;
-      bottom: -240px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 68%);
+      width: 640px;
+      height: 640px;
+      right: -160px;
+      bottom: -260px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 68%);
       pointer-events: none;
     }
 
-    .connect-headline {
+    .connect__headline {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 7.6vw, 7.4rem);
       font-weight: 800;
+      font-size: clamp(2.5rem, 7.4vw, 7.2rem);
       line-height: 0.9;
       letter-spacing: -0.04em;
       text-transform: uppercase;
@@ -892,7 +893,7 @@
       margin-bottom: 48px;
     }
 
-    .connect-headline em {
+    .connect__headline em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
@@ -900,7 +901,7 @@
       color: var(--accent-bright);
     }
 
-    .connect-links {
+    .connect__matrix {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
@@ -908,20 +909,19 @@
       margin-bottom: 64px;
     }
 
-    .connect-link {
+    .connect__cell {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 132px;
+      min-height: 136px;
       padding: 22px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
-      transition: background 0.35s ease;
     }
 
-    .connect-link::after {
+    .connect__cell::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -931,14 +931,11 @@
       pointer-events: none;
     }
 
-    .connect-link:hover::after {
-      opacity: 1;
-    }
+    .connect__cell:hover::after { opacity: 1; }
 
-    .connect-link__top {
+    .connect__top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
@@ -946,24 +943,24 @@
       color: var(--fg-muted);
     }
 
-    .connect-link__arrow {
-      transition: transform 0.3s var(--ease-out), color 0.3s ease;
+    .connect__arrow {
+      transition: transform 0.3s var(--ease-expo), color 0.3s ease;
     }
 
-    .connect-link:hover .connect-link__arrow {
+    .connect__cell:hover .connect__arrow {
       transform: translate(3px, -3px);
       color: var(--accent-bright);
     }
 
-    .connect-link__label {
+    .connect__label {
       font-family: var(--font-display);
-      font-size: 1.4rem;
       font-weight: 700;
+      font-size: 1.4rem;
       text-transform: uppercase;
       letter-spacing: -0.02em;
     }
 
-    .site-footer {
+    .footer {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -972,18 +969,18 @@
       padding-top: 24px;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--fg-muted);
     }
 
-    /* Scroll Reveal Utilities */
+    /* Cinematic Scroll Reveals */
     [data-reveal] {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(30px);
       filter: blur(6px);
-      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out), filter 0.85s var(--ease-out);
+      transition: opacity 0.85s var(--ease-expo), transform 0.85s var(--ease-expo), filter 0.85s var(--ease-expo);
     }
 
     [data-reveal].is-visible {
@@ -992,67 +989,34 @@
       filter: blur(0);
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .topbar {
-        grid-template-columns: 1fr auto;
-      }
-      .topbar__meta {
-        display: none;
-      }
-      .hero__bottom {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      .scroll-indicator {
-        justify-self: start;
-      }
-      .project-row,
-      .project-row--reverse {
-        grid-template-columns: 1fr;
-      }
-      .project-row__stage,
-      .project-row__info,
-      .project-row--reverse .project-row__stage,
-      .project-row--reverse .project-row__info {
+    /* Responsive Rules */
+    @media (max-width: 1080px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .topbar__telemetry { display: none; }
+      .hero__stage { max-width: 100%; }
+      herocraft-artifact { opacity: 0.35; right: 12px; bottom: 16vh; }
+      .hero__footer { grid-template-columns: 1fr; gap: 20px; }
+      .showcase, .showcase--flip { grid-template-columns: 1fr; }
+      .showcase__visual, .showcase__body,
+      .showcase--flip .showcase__visual, .showcase--flip .showcase__body {
         grid-column: 1 / -1;
         order: unset;
       }
-      .craft-layout {
-        grid-template-columns: 1fr;
-      }
-      .craft-manifesto {
-        position: static;
-      }
-      .connect-links {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .craft-grid { grid-template-columns: 1fr; }
+      .craft-sticky { position: static; }
+      .connect__matrix { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .hero__meta-row {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .section-head {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .section-head__note {
-        text-align: left;
-      }
-      .craft-item {
-        grid-template-columns: 44px 1fr;
-      }
-      .craft-item__tag {
-        grid-column: 2;
-      }
-      .connect-links {
-        grid-template-columns: 1fr;
-      }
-      .scroll-indicator__track {
-        height: 28px;
-      }
+      herocraft-artifact { display: none; }
+      .hero__header-grid { grid-template-columns: 1fr 1fr; }
+      .meta-cell--center { display: none; }
+      .band__head { grid-template-columns: 1fr; gap: 8px; }
+      .band__sub { text-align: left; }
+      .craft-row { grid-template-columns: 42px 1fr; }
+      .craft-row__tag { grid-column: 2; }
+      .connect__matrix { grid-template-columns: 1fr; }
+      .scroll-cue__bar { height: 28px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1062,351 +1026,360 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      [data-reveal] {
-        opacity: 1;
-        transform: none;
-        filter: none;
-      }
+      [data-reveal] { opacity: 1; transform: none; filter: none; }
     }
   </style>
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail__fill" id="scroll-fill"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail__bar" id="scroll-bar"></div></div>
 
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true"><span id="cursor-text"></span></div>
 
-  <!-- Fixed Minimal Topbar -->
+  <!-- HeroCraft Pinned 360° Scroll-Driven Artifact (parks above #craft) -->
+  <herocraft-artifact mode="fixed" size="min(34vh, 260px)" bottom="14vh" stop-before="#craft" gap="36" aria-hidden="true"></herocraft-artifact>
+
+  <!-- Minimal Fixed Topbar -->
   <header class="topbar" id="topbar">
-    <a href="#hero" class="topbar__brand" data-magnetic>
-      <span class="status-pulse" aria-hidden="true"></span>
+    <a href="#hero" class="brand" data-magnetic>
+      <span class="brand__dot" aria-hidden="true"></span>
       <span>Ishaan Roshan</span>
     </a>
 
-    <div class="topbar__meta" id="live-clock">EDITION // 2026</div>
+    <div class="topbar__telemetry">SCROLL <span id="hud-deg">000°</span> // HEROCRAFT</div>
 
     <nav class="topbar__nav" aria-label="Primary">
-      <a href="#work" class="nav-link" data-magnetic>Work</a>
-      <a href="#craft" class="nav-link" data-magnetic>Craft</a>
-      <a href="#connect" class="nav-link" data-magnetic>Connect</a>
+      <a href="#work" class="nav-item" data-magnetic>Work</a>
+      <a href="#craft" class="nav-item" data-magnetic>Craft</a>
+      <a href="#connect" class="nav-item" data-magnetic>Connect</a>
     </nav>
   </header>
 
   <main>
     <!-- ACT I: HERO -->
     <section id="hero" class="hero">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero__atmosphere" aria-hidden="true"></div>
+      <canvas id="hero-atmosphere-canvas" aria-hidden="true"></canvas>
+      <div class="hero__lighting" aria-hidden="true"></div>
 
-      <div class="hero__meta-row">
-        <div class="meta-block">
-          INDEX <span class="meta-tag">[00]</span><br />
+      <div class="hero__header-grid">
+        <div class="meta-cell">
+          INDEX <span class="v">[00]</span>
           <strong>CREATIVE DEVELOPER</strong>
         </div>
-        <div class="meta-block" style="text-align: right;">
-          STATUS <span class="meta-tag">// ONLINE</span><br />
-          <strong>INTERACTIVE SYSTEMS</strong>
+        <div class="meta-cell meta-cell--center">
+          SYSTEM <span class="v">HEROCRAFT</span>
+          <strong>REAL-TIME INTERFACES</strong>
+        </div>
+        <div class="meta-cell meta-cell--right">
+          STATUS <span class="v">// ACTIVE</span>
+          <strong>15 · INDEPENDENT</strong>
         </div>
       </div>
 
-      <div class="hero__center">
-        <div class="hero__kicker">Official Web Identity</div>
-        <h1 class="hero__headline" id="hero-headline" aria-label="Ishaan Roshan">
-          <span class="hero__line">
-            <span class="hero__word hero__word--d1">Ishaan</span>
+      <div class="hero__stage">
+        <div class="hero__eyebrow">Official Web Identity</div>
+        <h1 class="hero__title" id="hero-headline" aria-label="Ishaan Roshan">
+          <span class="hero__row">
+            <span class="hero__word hero__word--1">Ishaan</span>
           </span>
-          <span class="hero__line hero__line--offset">
-            <span class="hero__word hero__word--d2">Roshan</span>
-            <span class="hero__serif-accent">creative developer</span>
+          <span class="hero__row hero__row--shifted">
+            <span class="hero__word hero__word--2">Roshan</span>
+            <span class="hero__serif-tag">creative developer</span>
           </span>
         </h1>
       </div>
 
-      <div class="hero__bottom">
-        <p class="hero__intro">
+      <div class="hero__footer">
+        <p class="hero__bio">
           Hi, I'm <strong>Ishaan Roshan</strong>. Welcome to my official page on the web.
-          Exploring dark digital culture, real-time motion systems, and intentional web interfaces built from first principles.
+          Designing and engineering dark, kinetic web experiences built with precision, restraint, and intentional motion.
         </p>
 
-        <div class="hero__actions">
-          <a href="#work" class="btn-magnetic" data-magnetic data-cursor="EXPLORE">
+        <div class="hero__cta-group">
+          <a href="#work" class="btn-mag" data-magnetic data-cursor="EXPLORE">
             <span>Selected Works</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a href="#connect" class="btn-magnetic btn-magnetic--ghost" data-magnetic data-cursor="LINK">
+          <a href="#connect" class="btn-mag btn-mag--muted" data-magnetic data-cursor="LINK">
             <span>Connect</span>
           </a>
         </div>
 
-        <div class="scroll-indicator" aria-hidden="true">
-          <span>Scroll</span>
-          <div class="scroll-indicator__track"></div>
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll <span id="scroll-pct">00%</span></span>
+          <div class="scroll-cue__bar"></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT II: PROJECTS SHOWCASE -->
-    <section id="work" class="section-band">
-      <div class="section-head" data-reveal>
-        <span class="section-head__num">[01 — 04]</span>
-        <h2 class="section-head__title">Selected <em>Works</em></h2>
-        <span class="section-head__note">Interactive Visual Systems</span>
+    <!-- ACT II: SELECTED WORKS -->
+    <section id="work" class="band">
+      <div class="band__head" data-reveal>
+        <span class="band__num">[01 — 04]</span>
+        <h2 class="band__title">Selected <em>Works</em></h2>
+        <span class="band__sub">Interactive Visual Systems</span>
       </div>
 
-      <div class="projects-list">
+      <div class="showcase-stack">
         <!-- Project 01 -->
-        <article class="project-row" data-reveal>
-          <div class="project-row__stage" data-cursor="INTERACT">
-            <canvas class="project-stage__canvas" data-scene="mesh" aria-label="Interactive topological wireframe preview for Kinetix Engine"></canvas>
-            <span class="reticle reticle--tl"></span>
-            <span class="reticle reticle--tr"></span>
-            <span class="reticle reticle--bl"></span>
-            <span class="reticle reticle--br"></span>
-            <div class="project-stage__hud">
-              <span>SYS // REAL-TIME MESH</span>
-              <span>60 FPS · INTERACTIVE</span>
+        <article class="showcase" data-reveal>
+          <div class="showcase__visual" data-cursor="INTERACT" data-parallax="0.04">
+            <canvas class="showcase__canvas" data-scene="contour" aria-label="Interactive topological elevation preview for Kinetix Engine"></canvas>
+            <span class="corner corner--tl"></span>
+            <span class="corner corner--tr"></span>
+            <span class="corner corner--bl"></span>
+            <span class="corner corner--br"></span>
+            <div class="showcase__hud">
+              <span>SYS // TOPOLOGICAL ELEVATION</span>
+              <span class="hud-coord">X:0.50 Y:0.50</span>
             </div>
           </div>
 
-          <div class="project-row__info">
-            <div class="project-meta">
-              <span class="project-meta__index">01</span>
+          <div class="showcase__body" data-parallax="-0.03">
+            <div class="showcase__meta">
+              <span class="showcase__idx">01</span>
               <span>Motion Runtime</span>
               <span>/ 2026</span>
             </div>
-            <h3 class="project-title">Kinetix Engine</h3>
-            <div class="project-subtitle">Scroll-choreographed canvas architecture</div>
-            <p class="project-desc">
-              A deterministic animation runtime engineered to synchronize scroll velocity with procedural geometry. Built without heavy WebGL abstractions to maintain instant cold starts and silky frame pacing across desktop and mobile viewports.
+            <h3 class="showcase__title">Kinetix Engine</h3>
+            <div class="showcase__tagline">Scroll-choreographed canvas architecture</div>
+            <p class="showcase__desc">
+              A deterministic animation runtime engineered to lock scroll progress with 360-degree procedural geometry and sub-frame transitions. Built natively without bloated abstractions to maintain crisp 60fps pacing across devices.
             </p>
-            <div class="project-specs">
-              <span class="spec-chip">HTML5 Canvas</span>
-              <span class="spec-chip">rAF Choreography</span>
-              <span class="spec-chip">Zero-Dep Core</span>
+            <div class="showcase__tags">
+              <span class="tag-spec">HTML5 Canvas</span>
+              <span class="tag-spec">rAF Timeline</span>
+              <span class="tag-spec">Zero-Dep Core</span>
             </div>
           </div>
         </article>
 
         <!-- Project 02 -->
-        <article class="project-row project-row--reverse" data-reveal>
-          <div class="project-row__stage" data-cursor="INTERACT">
-            <canvas class="project-stage__canvas" data-scene="typegrid" aria-label="Interactive kinetic grid matrix preview for Monolith Type"></canvas>
-            <span class="reticle reticle--tl"></span>
-            <span class="reticle reticle--tr"></span>
-            <span class="reticle reticle--bl"></span>
-            <span class="reticle reticle--br"></span>
-            <div class="project-stage__hud">
-              <span>SYS // TYPOGRAPHIC FIELD</span>
-              <span>GRID DISTORTION</span>
+        <article class="showcase showcase--flip" data-reveal>
+          <div class="showcase__visual" data-cursor="INTERACT" data-parallax="0.04">
+            <canvas class="showcase__canvas" data-scene="gridtype" aria-label="Interactive brutalist typographic matrix preview for Monolith Type"></canvas>
+            <span class="corner corner--tl"></span>
+            <span class="corner corner--tr"></span>
+            <span class="corner corner--bl"></span>
+            <span class="corner corner--br"></span>
+            <div class="showcase__hud">
+              <span>SYS // BRUTALIST GRID MATRIX</span>
+              <span class="hud-coord">X:0.50 Y:0.50</span>
             </div>
           </div>
 
-          <div class="project-row__info">
-            <div class="project-meta">
-              <span class="project-meta__index">02</span>
+          <div class="showcase__body" data-parallax="-0.03">
+            <div class="showcase__meta">
+              <span class="showcase__idx">02</span>
               <span>Editorial System</span>
               <span>/ 2026</span>
             </div>
-            <h3 class="project-title">Monolith Type</h3>
-            <div class="project-subtitle">Brutalist grid &amp; character-level motion</div>
-            <p class="project-desc">
-              An experimental typographic layout framework combining asymmetric editorial proportions with character-split scroll exits. Explores tension between oversized grotesque display type, italic serif pauses, and razor-thin hairline dividers.
+            <h3 class="showcase__title">Monolith Type</h3>
+            <div class="showcase__tagline">Asymmetric grid &amp; character-level motion</div>
+            <p class="showcase__desc">
+              An experimental typographic layout framework combining oversized display lettering with character-split scroll exits. Balances brutalist architectural tension, editorial italic accents, and fine 1px structural hairlines.
             </p>
-            <div class="project-specs">
-              <span class="spec-chip">Kinetic Type</span>
-              <span class="spec-chip">Editorial Grid</span>
-              <span class="spec-chip">CSS Variables</span>
+            <div class="showcase__tags">
+              <span class="tag-spec">Kinetic Type</span>
+              <span class="tag-spec">Swiss Grid</span>
+              <span class="tag-spec">Editorial UI</span>
             </div>
           </div>
         </article>
 
         <!-- Project 03 -->
-        <article class="project-row" data-reveal>
-          <div class="project-row__stage" data-cursor="INTERACT">
-            <canvas class="project-stage__canvas" data-scene="waveform" aria-label="Interactive spatial audio waveform preview for Nocturne Signal"></canvas>
-            <span class="reticle reticle--tl"></span>
-            <span class="reticle reticle--tr"></span>
-            <span class="reticle reticle--bl"></span>
-            <span class="reticle reticle--br"></span>
-            <div class="project-stage__hud">
-              <span>SYS // HARMONIC FIELD</span>
-              <span>POINTER REACTIVE</span>
+        <article class="showcase" data-reveal>
+          <div class="showcase__visual" data-cursor="INTERACT" data-parallax="0.04">
+            <canvas class="showcase__canvas" data-scene="spectrum" aria-label="Interactive harmonic frequency preview for Nocturne Signal"></canvas>
+            <span class="corner corner--tl"></span>
+            <span class="corner corner--tr"></span>
+            <span class="corner corner--bl"></span>
+            <span class="corner corner--br"></span>
+            <div class="showcase__hud">
+              <span>SYS // HARMONIC OSCILLOSCOPE</span>
+              <span class="hud-coord">X:0.50 Y:0.50</span>
             </div>
           </div>
 
-          <div class="project-row__info">
-            <div class="project-meta">
-              <span class="project-meta__index">03</span>
+          <div class="showcase__body" data-parallax="-0.03">
+            <div class="showcase__meta">
+              <span class="showcase__idx">03</span>
               <span>Sonic Interface</span>
               <span>/ 2025</span>
             </div>
-            <h3 class="project-title">Nocturne Signal</h3>
-            <div class="project-subtitle">Atmospheric frequency visualization</div>
-            <p class="project-desc">
-              A dark-room audiovisual study inspired by underground sound design and hardware synthesizers. Translates harmonic interference patterns into clean geometric light fields with restrained violet contrast on deep black surfaces.
+            <h3 class="showcase__title">Nocturne Signal</h3>
+            <div class="showcase__tagline">Dark-room frequency visualization</div>
+            <p class="showcase__desc">
+              A dark audiovisual study inspired by underground sound culture and modular hardware. Translates harmonic interference waves into stark monochrome geometry punctuated by selective electric-violet signal peaks.
             </p>
-            <div class="project-specs">
-              <span class="spec-chip">Procedural Audio</span>
-              <span class="spec-chip">Harmonic Math</span>
-              <span class="spec-chip">Dark UI</span>
+            <div class="showcase__tags">
+              <span class="tag-spec">Harmonic Math</span>
+              <span class="tag-spec">Reactive Field</span>
+              <span class="tag-spec">Dark Culture</span>
             </div>
           </div>
         </article>
 
         <!-- Project 04 -->
-        <article class="project-row project-row--reverse" data-reveal>
-          <div class="project-row__stage" data-cursor="INTERACT">
-            <canvas class="project-stage__canvas" data-scene="lattice" aria-label="Interactive magnetic lattice preview for Void Protocol"></canvas>
-            <span class="reticle reticle--tl"></span>
-            <span class="reticle reticle--tr"></span>
-            <span class="reticle reticle--bl"></span>
-            <span class="reticle reticle--br"></span>
-            <div class="project-stage__hud">
-              <span>SYS // VECTOR LATTICE</span>
-              <span>MAGNETIC TELEMETRY</span>
+        <article class="showcase showcase--flip" data-reveal>
+          <div class="showcase__visual" data-cursor="INTERACT" data-parallax="0.04">
+            <canvas class="showcase__canvas" data-scene="lattice" aria-label="Interactive magnetic vector lattice preview for Void Protocol"></canvas>
+            <span class="corner corner--tl"></span>
+            <span class="corner corner--tr"></span>
+            <span class="corner corner--bl"></span>
+            <span class="corner corner--br"></span>
+            <div class="showcase__hud">
+              <span>SYS // VECTOR FIELD LATTICE</span>
+              <span class="hud-coord">X:0.50 Y:0.50</span>
             </div>
           </div>
 
-          <div class="project-row__info">
-            <div class="project-meta">
-              <span class="project-meta__index">04</span>
+          <div class="showcase__body" data-parallax="-0.03">
+            <div class="showcase__meta">
+              <span class="showcase__idx">04</span>
               <span>Design Engineering</span>
               <span>/ 2025</span>
             </div>
-            <h3 class="project-title">Void Protocol</h3>
-            <div class="project-subtitle">Minimalist magnetic interaction kit</div>
-            <p class="project-desc">
-              A stripped-back interface kit replacing bloated component libraries with tactile pointer physics, crisp rectangular geometry, and high-contrast micro-interactions tailored for independent digital identities.
+            <h3 class="showcase__title">Void Protocol</h3>
+            <div class="showcase__tagline">Tactile pointer physics &amp; tokens</div>
+            <p class="showcase__desc">
+              A minimal interface architecture replacing generic rounded cards with magnetic buttons, custom cursor telemetry, and razor-sharp rectangular surfaces tailored for independent digital identities.
             </p>
-            <div class="project-specs">
-              <span class="spec-chip">Pointer Physics</span>
-              <span class="spec-chip">Design Tokens</span>
-              <span class="spec-chip">Micro-Motion</span>
+            <div class="showcase__tags">
+              <span class="tag-spec">Pointer Physics</span>
+              <span class="tag-spec">Design System</span>
+              <span class="tag-spec">Micro-Motion</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ACT III: CRAFT & DISCIPLINE -->
-    <section id="craft" class="section-band">
-      <div class="section-head" data-reveal>
-        <span class="section-head__num">[CRAFT]</span>
-        <h2 class="section-head__title">Design &amp; <em>Engineering</em></h2>
-        <span class="section-head__note">Disciplines &amp; Approach</span>
+    <!-- HEROCRAFT ATMOSPHERIC TRANSITION SEAM (Artifact Parks Here) -->
+    <div class="horizon-seam" aria-hidden="true">
+      <span class="horizon-seam__label">TRANSITION // <span>ACT I → ACT II</span></span>
+      <span class="horizon-seam__label">ORBIT LOCK <span>360°</span></span>
+    </div>
+
+    <!-- ACT III: CRAFT -->
+    <section id="craft" class="band">
+      <div class="band__head" data-reveal>
+        <span class="band__num">[CRAFT]</span>
+        <h2 class="band__title">Design &amp; <em>Engineering</em></h2>
+        <span class="band__sub">Disciplines &amp; Approach</span>
       </div>
 
-      <div class="craft-layout">
-        <div class="craft-manifesto" data-reveal>
-          <p class="craft-manifesto__quote">
-            Precision over noise. Every pixel, border, and <em>frame of motion</em> carries intent.
+      <div class="craft-grid">
+        <div class="craft-sticky" data-reveal>
+          <p class="craft-quote">
+            Restraint creates impact. Every hairline, type scale, and <em>frame of motion</em> serves the composition.
           </p>
-          <p class="craft-manifesto__copy">
-            Instead of recycled templates and cluttered decoration, the focus stays on raw typographic hierarchy, reactive visuals, and fast, self-contained frontend architecture that commands attention on any screen.
+          <p class="craft-copy">
+            Built away from recycled templates—combining editorial pacing, responsive engineering, and real-time browser graphics so the work speaks with clarity on every viewport.
           </p>
         </div>
 
-        <div class="craft-list">
-          <div class="craft-item" data-reveal>
-            <span class="craft-item__num">01</span>
+        <div class="craft-rows">
+          <div class="craft-row" data-reveal>
+            <span class="craft-row__num">01</span>
             <div>
-              <h3 class="craft-item__title">Motion &amp; Scroll Choreography</h3>
-              <p class="craft-item__desc">
-                Custom requestAnimationFrame scroll timelines, staggered character entrances, and smooth parallax layers engineered with zero layout thrashing.
+              <h3 class="craft-row__title">Scroll Choreography</h3>
+              <p class="craft-row__desc">
+                HeroCraft pinned centerpieces, character-split exits, and requestAnimationFrame timelines synced smoothly to scroll momentum.
               </p>
             </div>
-            <span class="craft-item__tag">HEROCRAFT CORE</span>
+            <span class="craft-row__tag">HEROCRAFT CORE</span>
           </div>
 
-          <div class="craft-item" data-reveal>
-            <span class="craft-item__num">02</span>
+          <div class="craft-row" data-reveal>
+            <span class="craft-row__num">02</span>
             <div>
-              <h3 class="craft-item__title">Interactive Canvas Graphics</h3>
-              <p class="craft-item__desc">
-                DPR-scaled procedural meshes, reactive light fields, and tactile pointer distortions built directly on native browser primitives.
+              <h3 class="craft-row__title">Interactive Visual Systems</h3>
+              <p class="craft-row__desc">
+                DPR-scaled HTML5 canvas fields, wireframe projections, and pointer-reactive scenes engineered directly on native web primitives.
               </p>
             </div>
-            <span class="craft-item__tag">REAL-TIME 2D/3D</span>
+            <span class="craft-row__tag">REAL-TIME GRAPHICS</span>
           </div>
 
-          <div class="craft-item" data-reveal>
-            <span class="craft-item__num">03</span>
+          <div class="craft-row" data-reveal>
+            <span class="craft-row__num">03</span>
             <div>
-              <h3 class="craft-item__title">Editorial Art Direction</h3>
-              <p class="craft-item__desc">
-                Asymmetric compositions, brutalist spacing, disciplined monochrome palettes, and selective electric-violet emphasis inspired by contemporary print and streetwear.
+              <h3 class="craft-row__title">Editorial Art Direction</h3>
+              <p class="craft-row__desc">
+                Asymmetric proportions, oversized grotesque + italic serif pairing, deep #070707 negative space, and selective electric-violet accents.
               </p>
             </div>
-            <span class="craft-item__tag">VISUAL IDENTITY</span>
+            <span class="craft-row__tag">VISUAL IDENTITY</span>
           </div>
 
-          <div class="craft-item" data-reveal>
-            <span class="craft-item__num">04</span>
+          <div class="craft-row" data-reveal>
+            <span class="craft-row__num">04</span>
             <div>
-              <h3 class="craft-item__title">Performance &amp; Search Architecture</h3>
-              <p class="craft-item__desc">
-                Semantic markup, structured Person metadata, accessible contrast, and sub-second load speed without bloated runtime dependencies.
+              <h3 class="craft-row__title">Semantic Web &amp; Speed</h3>
+              <p class="craft-row__desc">
+                Accessible contrast, structured Schema.org Person metadata, and near-instant load times with zero heavy framework overhead.
               </p>
             </div>
-            <span class="craft-item__tag">PRODUCTION WEB</span>
+            <span class="craft-row__tag">ARCHITECTURE</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ACT IV: CONNECT -->
-    <section id="connect" class="connect-band">
-      <div class="connect-glow" aria-hidden="true"></div>
+    <section id="connect" class="connect">
+      <div class="connect__glow" aria-hidden="true"></div>
 
-      <div class="section-head" data-reveal>
-        <span class="section-head__num">[SIGNAL]</span>
-        <h2 class="section-head__title">Direct <em>Channels</em></h2>
-        <span class="section-head__note">Verified Profiles</span>
+      <div class="band__head" data-reveal>
+        <span class="band__num">[SIGNAL]</span>
+        <h2 class="band__title">Direct <em>Channels</em></h2>
+        <span class="band__sub">Verified Links</span>
       </div>
 
-      <h3 class="connect-headline" data-reveal>
-        Find <em>Ishaan Roshan</em> online.
+      <h3 class="connect__headline" data-reveal>
+        Connect with <em>Ishaan Roshan</em>.
       </h3>
 
-      <div class="connect-links" data-reveal>
-        <a href="https://www.linkedin.com/in/ishaan-roshan" target="_blank" rel="me noopener noreferrer" class="connect-link" data-magnetic data-cursor="OPEN">
-          <div class="connect-link__top">
+      <div class="connect__matrix" data-reveal>
+        <a href="https://www.linkedin.com/in/ishaan-roshan" target="_blank" rel="me noopener noreferrer" class="connect__cell" data-magnetic data-cursor="OPEN">
+          <div class="connect__top">
             <span>01 / Network</span>
-            <span class="connect-link__arrow">↗</span>
+            <span class="connect__arrow">↗</span>
           </div>
-          <span class="connect-link__label">LinkedIn</span>
+          <span class="connect__label">LinkedIn</span>
         </a>
 
-        <a href="https://github.com/ishaanroshan" target="_blank" rel="me noopener noreferrer" class="connect-link" data-magnetic data-cursor="CODE">
-          <div class="connect-link__top">
+        <a href="https://github.com/ishaanroshan" target="_blank" rel="me noopener noreferrer" class="connect__cell" data-magnetic data-cursor="CODE">
+          <div class="connect__top">
             <span>02 / Source</span>
-            <span class="connect-link__arrow">↗</span>
+            <span class="connect__arrow">↗</span>
           </div>
-          <span class="connect-link__label">GitHub</span>
+          <span class="connect__label">GitHub</span>
         </a>
 
-        <a href="https://x.com/ishaanroshan" target="_blank" rel="me noopener noreferrer" class="connect-link" data-magnetic data-cursor="FEED">
-          <div class="connect-link__top">
+        <a href="https://x.com/ishaanroshan" target="_blank" rel="me noopener noreferrer" class="connect__cell" data-magnetic data-cursor="FEED">
+          <div class="connect__top">
             <span>03 / Broadcast</span>
-            <span class="connect-link__arrow">↗</span>
+            <span class="connect__arrow">↗</span>
           </div>
-          <span class="connect-link__label">X (Twitter)</span>
+          <span class="connect__label">X (Twitter)</span>
         </a>
 
-        <a href="mailto:hello@ishaanroshan.com" class="connect-link" data-magnetic data-cursor="MAIL">
-          <div class="connect-link__top">
+        <a href="mailto:hello@ishaanroshan.com" class="connect__cell" data-magnetic data-cursor="MAIL">
+          <div class="connect__top">
             <span>04 / Direct</span>
-            <span class="connect-link__arrow">↗</span>
+            <span class="connect__arrow">↗</span>
           </div>
-          <span class="connect-link__label">Email</span>
+          <span class="connect__label">Email</span>
         </a>
       </div>
 
-      <footer class="site-footer">
+      <footer class="footer">
         <span>&copy; <span id="year"></span> Ishaan Roshan</span>
-        <span>Built with HeroCraft Motion Architecture</span>
-        <a href="#hero" data-magnetic>Back to Top ↑</a>
+        <span>Built with HeroCraft Architecture</span>
+        <a href="#hero" data-magnetic>Top ↑</a>
       </footer>
     </section>
   </main>
@@ -1415,155 +1388,322 @@
     (function () {
       'use strict';
 
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.getElementById('year').textContent = new Date().getFullYear();
 
       /* ---------------------------------------------------------
-         1. Live Topbar State & Scroll Progress Rail
+         1. <herocraft-artifact> — Modeled directly on HeroCraft's
+            <popsicle-spin mode="fixed" stop-before="#craft">
+            Renders a DPR-aware 3D obsidian/violet monolith & orbital
+            gyroscope that scrubs 0° -> 360° with scroll and parks
+            cleanly above #craft.
          --------------------------------------------------------- */
-      var topbar = document.getElementById('topbar');
-      var scrollFill = document.getElementById('scroll-fill');
+      if (window.customElements && !customElements.get('herocraft-artifact')) {
+        class HeroCraftArtifact extends HTMLElement {
+          connectedCallback() {
+            if (this._built) return;
+            this._built = true;
+
+            var cv = document.createElement('canvas');
+            cv.style.width = this.getAttribute('size') || '240px';
+            cv.style.height = this.getAttribute('size') || '240px';
+            cv.style.display = 'block';
+            this.appendChild(cv);
+
+            var ctx = cv.getContext('2d');
+            var queued = false;
+            var ptr = { x: 0, y: 0 };
+
+            var resize = function () {
+              var dpr = Math.min(window.devicePixelRatio || 1, 2);
+              var r = cv.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              var w = Math.round(r.width * dpr);
+              var h = Math.round(r.height * dpr);
+              if (cv.width !== w || cv.height !== h) {
+                cv.width = w;
+                cv.height = h;
+              }
+            };
+
+            var stopScroll = function (top) {
+              var sel = this.getAttribute('stop-before') || '#craft';
+              var target = document.querySelector(sel);
+              if (!target) {
+                return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              }
+              var gap = parseFloat(this.getAttribute('gap') || '32');
+              var b = parseFloat(getComputedStyle(this).bottom) || 0;
+              var targetTopDoc = target.getBoundingClientRect().top + top;
+              return Math.max(1, targetTopDoc - gap - window.innerHeight + b);
+            }.bind(this);
+
+            var project = function (v, rx, ry, size) {
+              /* Rotate Y */
+              var cy = Math.cos(ry), sy = Math.sin(ry);
+              var x1 = v[0] * cy - v[2] * sy;
+              var z1 = v[0] * sy + v[2] * cy;
+              /* Rotate X */
+              var cx = Math.cos(rx), sx = Math.sin(rx);
+              var y2 = v[1] * cx - z1 * sx;
+              var z2 = v[1] * sx + z1 * cx;
+              var perspective = 3.2 / (3.2 - z2);
+              return [x1 * perspective * size, y2 * perspective * size, z2];
+            };
+
+            var paint = function (progress) {
+              var w = cv.width, h = cv.height;
+              if (!w || !h) return;
+              ctx.clearRect(0, 0, w, h);
+
+              var cx = w / 2, cy = h / 2;
+              var radius = Math.min(w, h) * 0.28;
+              var ry = progress * Math.PI * 2 + ptr.x * 0.4;
+              var rx = 0.45 + Math.sin(progress * Math.PI * 2) * 0.25 + ptr.y * 0.3;
+
+              /* Outer orbital degree ring */
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.strokeStyle = 'rgba(236, 234, 228, 0.16)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(0, 0, radius * 1.48, 0, Math.PI * 2);
+              ctx.stroke();
+
+              /* Progress arc in electric violet */
+              ctx.strokeStyle = '#a78bfa';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(0, 0, radius * 1.48, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
+              ctx.stroke();
+
+              /* Octahedron + Inner Monolith Prism */
+              var verts = [
+                [0, -1.25, 0], [0.85, 0, 0.85], [0.85, 0, -0.85],
+                [-0.85, 0, -0.85], [-0.85, 0, 0.85], [0, 1.25, 0]
+              ];
+              var edges = [
+                [0,1],[0,2],[0,3],[0,4],
+                [5,1],[5,2],[5,3],[5,4],
+                [1,2],[2,3],[3,4],[4,1]
+              ];
+
+              var projected = verts.map(function (v) { return project(v, rx, ry, radius); });
+
+              /* Subtle violet core glow */
+              var grad = ctx.createRadialGradient(0, 0, 2, 0, 0, radius * 1.1);
+              grad.addColorStop(0, 'rgba(139, 92, 246, 0.28)');
+              grad.addColorStop(1, 'rgba(139, 92, 246, 0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(0, 0, radius * 1.1, 0, Math.PI * 2);
+              ctx.fill();
+
+              /* Edges */
+              edges.forEach(function (e, idx) {
+                var a = projected[e[0]], b = projected[e[1]];
+                ctx.beginPath();
+                ctx.moveTo(a[0], a[1]);
+                ctx.lineTo(b[0], b[1]);
+                ctx.strokeStyle = idx < 4 ? 'rgba(167, 139, 250, 0.92)' : 'rgba(236, 234, 228, 0.45)';
+                ctx.lineWidth = idx < 4 ? 1.8 : 1.1;
+                ctx.stroke();
+              });
+
+              /* Center axis nodes */
+              projected.forEach(function (p, i) {
+                ctx.fillStyle = i === 0 || i === 5 ? '#a78bfa' : '#eceae4';
+                ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4);
+              });
+
+              ctx.restore();
+            };
+
+            var hudDeg = document.getElementById('hud-deg');
+
+            var update = function () {
+              queued = false;
+              resize();
+              var p = 0;
+              if (!reduce) {
+                var top = window.scrollY || document.documentElement.scrollTop || 0;
+                var stop = stopScroll(top);
+                p = Math.max(0, Math.min(1, top / stop));
+                var overshoot = Math.max(0, top - stop);
+                this.style.transform = 'translateY(' + (-overshoot) + 'px)';
+              }
+              if (hudDeg) {
+                var deg = Math.round(p * 360);
+                hudDeg.textContent = String(deg).padStart(3, '0') + '°';
+              }
+              paint(p);
+            }.bind(this);
+
+            this._onScroll = function () {
+              if (!queued) { queued = true; requestAnimationFrame(update); }
+            };
+
+            this._onPointer = function (e) {
+              ptr.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+              ptr.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+              if (!queued) { queued = true; requestAnimationFrame(update); }
+            };
+
+            window.addEventListener('scroll', this._onScroll, { passive: true });
+            window.addEventListener('resize', this._onScroll, { passive: true });
+            window.addEventListener('pointermove', this._onPointer, { passive: true });
+            update();
+          }
+
+          disconnectedCallback() {
+            window.removeEventListener('scroll', this._onScroll);
+            window.removeEventListener('resize', this._onScroll);
+            window.removeEventListener('pointermove', this._onPointer);
+          }
+        }
+        customElements.define('herocraft-artifact', HeroCraftArtifact);
+      }
 
       /* ---------------------------------------------------------
-         2. HeroCraft Letter-by-Letter Scroll Exit (splitLetters)
+         2. HeroCraft Letter-by-Letter Scroll Exit + Parallax + Rail
          --------------------------------------------------------- */
+      var topbar = document.getElementById('topbar');
+      var scrollBar = document.getElementById('scroll-bar');
+      var scrollPct = document.getElementById('scroll-pct');
       var headline = document.getElementById('hero-headline');
-      var splitWords = headline ? Array.prototype.slice.call(headline.querySelectorAll('.hero__word')) : [];
-      var splitChars = [];
+      var words = headline ? Array.prototype.slice.call(headline.querySelectorAll('.hero__word')) : [];
+      var chars = [];
 
-      if (splitWords.length && !reduceMotion) {
-        splitWords.forEach(function (word) {
-          var text = word.textContent;
+      if (words.length && !reduce) {
+        words.forEach(function (word) {
+          var raw = word.textContent;
           word.textContent = '';
-          for (var i = 0; i < text.length; i++) {
-            var span = document.createElement('span');
-            span.textContent = text[i];
-            span.style.display = 'inline-block';
-            span.style.whiteSpace = 'pre';
-            span.style.willChange = 'transform, opacity, filter';
-            word.appendChild(span);
-            splitChars.push(span);
+          for (var i = 0; i < raw.length; i++) {
+            var s = document.createElement('span');
+            s.textContent = raw[i];
+            s.style.display = 'inline-block';
+            s.style.whiteSpace = 'pre';
+            s.style.willChange = 'transform, opacity, filter';
+            word.appendChild(s);
+            chars.push(s);
           }
         });
       }
 
+      var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
       var scrollRaf = null;
-      function onScrollFrame() {
+
+      function applyScrollFrame() {
         scrollRaf = null;
         var top = window.scrollY || document.documentElement.scrollTop || 0;
         var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        var progress = Math.min(1, Math.max(0, top / docH));
+        var pct = Math.min(1, Math.max(0, top / docH));
 
-        if (scrollFill) {
-          scrollFill.style.width = (progress * 100).toFixed(2) + '%';
-        }
-        if (topbar) {
-          topbar.classList.toggle('is-scrolled', top > 36);
-        }
+        if (scrollBar) scrollBar.style.width = (pct * 100).toFixed(2) + '%';
+        if (scrollPct) scrollPct.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
+        if (topbar) topbar.classList.toggle('is-scrolled', top > 36);
 
-        /* HeroCraft letter-by-letter staggered scroll exit */
-        if (splitChars.length && !reduceMotion) {
-          var spanDist = Math.max(1, window.innerHeight * 0.48);
-          var p = Math.min(1, Math.max(0, top / spanDist));
-          var maxLead = 0.45;
-          var n = splitChars.length;
-          var travel = window.innerWidth * 0.42;
-
+        /* HeroCraft letter-by-letter exit */
+        if (chars.length && !reduce) {
+          var span = Math.max(1, window.innerHeight * 0.45);
+          var p = Math.min(1, Math.max(0, top / span));
+          var maxLead = 0.46, n = chars.length, travel = window.innerWidth * 0.45;
           for (var i = 0; i < n; i++) {
             var lead = n > 1 ? maxLead * (i / (n - 1)) : 0;
             var q = Math.min(1, Math.max(0, (p - lead) / (1 - maxLead)));
-            var eased = Math.pow(q, 0.78);
-            var st = splitChars[i].style;
+            var e = Math.pow(q, 0.76);
+            var st = chars[i].style;
             if (p <= 0.001) {
               st.transform = '';
               st.opacity = '';
               st.filter = '';
             } else {
-              st.transform = 'translate3d(' + (-eased * travel).toFixed(1) + 'px, ' + (-eased * 18).toFixed(1) + 'px, 0)';
+              st.transform = 'translate3d(' + (-e * travel).toFixed(1) + 'px,' + (-e * 14).toFixed(1) + 'px,0)';
               st.opacity = String(Math.max(0, 1 - q * 1.35));
               st.filter = q > 0.02 ? 'blur(' + (q * 6).toFixed(1) + 'px)' : 'none';
             }
           }
         }
+
+        /* Subtle Parallax on Showcase Columns (desktop only) */
+        if (!reduce && window.innerWidth > 1080) {
+          var vh = window.innerHeight;
+          parallaxEls.forEach(function (el) {
+            var factor = parseFloat(el.getAttribute('data-parallax')) || 0;
+            var r = el.getBoundingClientRect();
+            var centerOffset = r.top + r.height / 2 - vh / 2;
+            el.style.transform = 'translate3d(0,' + (centerOffset * factor).toFixed(1) + 'px,0)';
+          });
+        } else {
+          parallaxEls.forEach(function (el) { el.style.transform = ''; });
+        }
       }
 
       window.addEventListener('scroll', function () {
-        if (scrollRaf === null) {
-          scrollRaf = requestAnimationFrame(onScrollFrame);
-        }
+        if (scrollRaf === null) scrollRaf = requestAnimationFrame(applyScrollFrame);
       }, { passive: true });
-      onScrollFrame();
+      window.addEventListener('resize', applyScrollFrame, { passive: true });
+      applyScrollFrame();
 
       /* ---------------------------------------------------------
-         3. Hero Procedural Field Canvas (DPR-aware HeroCraft Stage)
+         3. Hero Background Atmospheric Canvas
          --------------------------------------------------------- */
-      var heroCanvas = document.getElementById('hero-canvas');
-      if (heroCanvas) {
-        var hCtx = heroCanvas.getContext('2d');
-        var hW = 0, hH = 0, hDpr = 1;
-        var ptr = { x: 0.65, y: 0.45, tx: 0.65, ty: 0.45 };
+      var hCanvas = document.getElementById('hero-atmosphere-canvas');
+      if (hCanvas) {
+        var hCtx = hCanvas.getContext('2d');
+        var hW = 1, hH = 1, ptr = { x: 0.65, y: 0.45, tx: 0.65, ty: 0.45 }, t = 0;
 
-        function sizeHeroCanvas() {
-          hDpr = Math.min(window.devicePixelRatio || 1, 2);
-          var r = heroCanvas.getBoundingClientRect();
+        function sizeHero() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var r = hCanvas.getBoundingClientRect();
           hW = Math.max(1, r.width);
           hH = Math.max(1, r.height);
-          heroCanvas.width = Math.round(hW * hDpr);
-          heroCanvas.height = Math.round(hH * hDpr);
-          hCtx.setTransform(hDpr, 0, 0, hDpr, 0, 0);
+          hCanvas.width = Math.round(hW * dpr);
+          hCanvas.height = Math.round(hH * dpr);
+          hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-
-        window.addEventListener('resize', sizeHeroCanvas, { passive: true });
-        sizeHeroCanvas();
+        window.addEventListener('resize', sizeHero, { passive: true });
+        sizeHero();
 
         window.addEventListener('pointermove', function (e) {
           ptr.tx = e.clientX / Math.max(1, window.innerWidth);
           ptr.ty = e.clientY / Math.max(1, window.innerHeight);
         }, { passive: true });
 
-        var tHero = 0;
-        function drawHeroField() {
-          tHero += 0.008;
+        function renderHeroBg() {
+          t += 0.007;
           ptr.x += (ptr.tx - ptr.x) * 0.06;
           ptr.y += (ptr.ty - ptr.y) * 0.06;
 
           hCtx.clearRect(0, 0, hW, hH);
 
-          var scrollOffset = (window.scrollY || 0) * 0.12;
-          var cols = 22;
-          var rows = 14;
-          var cellW = hW / (cols - 1);
-          var cellH = hH / (rows - 1);
-
-          /* Subtle Architectural Grid Lines */
-          hCtx.strokeStyle = 'rgba(236, 234, 228, 0.035)';
+          /* Subtle architectural vertical lines */
+          hCtx.strokeStyle = 'rgba(236, 234, 228, 0.03)';
           hCtx.lineWidth = 1;
-          for (var c = 0; c < cols; c += 2) {
-            var gx = c * cellW;
+          for (var i = 1; i < 12; i++) {
+            var x = (hW / 12) * i;
             hCtx.beginPath();
-            hCtx.moveTo(gx, 0);
-            hCtx.lineTo(gx, hH);
+            hCtx.moveTo(x, 0);
+            hCtx.lineTo(x, hH);
             hCtx.stroke();
           }
 
-          /* Flowing Kinetic Ribbons on the Right Hemisphere */
-          var originX = hW * (0.68 + (ptr.x - 0.5) * 0.08);
-          var originY = hH * (0.46 + (ptr.y - 0.5) * 0.08) - scrollOffset * 0.4;
-          var rings = 18;
-
-          for (var r = 1; r <= rings; r++) {
-            var rad = (r / rings) * Math.min(hW, hH) * 0.62;
-            var alpha = (1 - r / rings) * 0.22;
-            hCtx.strokeStyle = r % 5 === 0
-              ? 'rgba(139, 92, 246, ' + (alpha * 1.45).toFixed(3) + ')'
-              : 'rgba(236, 234, 228, ' + (alpha * 0.5).toFixed(3) + ')';
-            hCtx.lineWidth = r % 5 === 0 ? 1.1 : 0.7;
+          /* Atmospheric contour waves */
+          var ox = hW * (0.64 + (ptr.x - 0.5) * 0.07);
+          var oy = hH * (0.48 + (ptr.y - 0.5) * 0.07);
+          for (var ring = 1; ring <= 14; ring++) {
+            var rad = (ring / 14) * Math.min(hW, hH) * 0.58;
+            var al = (1 - ring / 14) * 0.16;
+            hCtx.strokeStyle = ring % 4 === 0
+              ? 'rgba(139, 92, 246, ' + (al * 1.4).toFixed(3) + ')'
+              : 'rgba(236, 234, 228, ' + (al * 0.45).toFixed(3) + ')';
+            hCtx.lineWidth = ring % 4 === 0 ? 1.1 : 0.7;
             hCtx.beginPath();
-            for (var a = 0; a <= 64; a++) {
-              var ang = (a / 64) * Math.PI * 2;
-              var wave = Math.sin(ang * 3 + tHero * 1.8 + r * 0.35) * (10 + r * 1.2);
-              var px = originX + Math.cos(ang) * (rad + wave);
-              var py = originY + Math.sin(ang) * (rad * 0.72 + wave * 0.6);
+            for (var a = 0; a <= 56; a++) {
+              var ang = (a / 56) * Math.PI * 2;
+              var wave = Math.sin(ang * 3 + t * 1.6 + ring * 0.4) * (8 + ring * 1.1);
+              var px = ox + Math.cos(ang) * (rad + wave);
+              var py = oy + Math.sin(ang) * (rad * 0.72 + wave * 0.6);
               if (a === 0) hCtx.moveTo(px, py);
               else hCtx.lineTo(px, py);
             }
@@ -1571,234 +1711,203 @@
             hCtx.stroke();
           }
 
-          if (!reduceMotion) {
-            requestAnimationFrame(drawHeroField);
-          }
+          if (!reduce) requestAnimationFrame(renderHeroBg);
         }
-        drawHeroField();
+        renderHeroBg();
       }
 
       /* ---------------------------------------------------------
-         4. Project Showcase Interactive Visual Canvases
+         4. Interactive Project Stage Canvases
          --------------------------------------------------------- */
-      var sceneCanvases = Array.prototype.slice.call(document.querySelectorAll('.project-stage__canvas'));
-      sceneCanvases.forEach(function (cv) {
+      Array.prototype.slice.call(document.querySelectorAll('.showcase__canvas')).forEach(function (cv) {
         var ctx = cv.getContext('2d');
-        var type = cv.getAttribute('data-scene');
-        var state = { w: 1, h: 1, hover: false, mx: 0.5, my: 0.5, t: Math.random() * 10, visible: false };
+        var scene = cv.getAttribute('data-scene');
+        var coordEl = cv.parentElement.querySelector('.hud-coord');
+        var st = { w: 1, h: 1, hover: false, mx: 0.5, my: 0.5, t: Math.random() * 8, vis: false, run: false };
 
-        function resizeCv() {
+        function sizeCv() {
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
           var r = cv.getBoundingClientRect();
           if (!r.width || !r.height) return;
-          state.w = r.width;
-          state.h = r.height;
+          st.w = r.width;
+          st.h = r.height;
           cv.width = Math.round(r.width * dpr);
           cv.height = Math.round(r.height * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        cv.parentElement.addEventListener('pointerenter', function () { state.hover = true; });
-        cv.parentElement.addEventListener('pointerleave', function () { state.hover = false; });
+        cv.parentElement.addEventListener('pointerenter', function () { st.hover = true; });
+        cv.parentElement.addEventListener('pointerleave', function () { st.hover = false; });
         cv.parentElement.addEventListener('pointermove', function (e) {
           var r = cv.getBoundingClientRect();
-          state.mx = (e.clientX - r.left) / Math.max(1, r.width);
-          state.my = (e.clientY - r.top) / Math.max(1, r.height);
+          st.mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          st.my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+          if (coordEl) {
+            coordEl.textContent = 'X:' + st.mx.toFixed(2) + ' Y:' + st.my.toFixed(2);
+          }
         });
 
-        window.addEventListener('resize', resizeCv, { passive: true });
-        resizeCv();
+        window.addEventListener('resize', sizeCv, { passive: true });
+        sizeCv();
 
         var io = new IntersectionObserver(function (entries) {
-          state.visible = entries[0].isIntersecting;
-          if (state.visible && !state.running) {
-            state.running = true;
-            loop();
-          }
+          st.vis = entries[0].isIntersecting;
+          if (st.vis && !st.run) { st.run = true; draw(); }
         }, { threshold: 0.05 });
         io.observe(cv);
 
-        function loop() {
-          if (!state.visible && !reduceMotion) {
-            state.running = false;
-            return;
-          }
-          state.t += state.hover ? 0.026 : 0.011;
-          var w = state.w, h = state.h, t = state.t;
+        function draw() {
+          if (!st.vis && !reduce) { st.run = false; return; }
+          st.t += st.hover ? 0.025 : 0.011;
+          var w = st.w, h = st.h, t = st.t;
 
-          ctx.fillStyle = '#0b0b0e';
+          ctx.fillStyle = '#0b0b0d';
           ctx.fillRect(0, 0, w, h);
 
-          if (type === 'mesh') {
-            /* 01: Topological Vector Waves */
-            var lines = 22;
-            for (var y = 0; y < lines; y++) {
-              var ny = y / (lines - 1);
-              var baseY = h * (0.18 + ny * 0.64);
+          if (scene === 'contour') {
+            var rows = 24;
+            for (var r = 0; r < rows; r++) {
+              var ny = r / (rows - 1);
+              var baseY = h * (0.14 + ny * 0.72);
               ctx.beginPath();
-              ctx.strokeStyle = y === 11 || y === 12
-                ? 'rgba(167, 139, 250, 0.85)'
-                : 'rgba(236, 234, 228, ' + (0.08 + (1 - Math.abs(ny - 0.5) * 2) * 0.22).toFixed(2) + ')';
-              ctx.lineWidth = y === 11 ? 1.5 : 0.9;
-              for (var x = 0; x <= 48; x++) {
-                var nx = x / 48;
-                var dist = Math.hypot(nx - state.mx, ny - state.my);
-                var pull = Math.max(0, 1 - dist * 2.4) * (state.hover ? 34 : 12);
-                var py = baseY + Math.sin(nx * 6 + t + ny * 2.5) * 18 - pull;
+              ctx.strokeStyle = (r === 11 || r === 12)
+                ? 'rgba(167, 139, 250, 0.9)'
+                : 'rgba(236, 234, 228, ' + (0.07 + (1 - Math.abs(ny - 0.5) * 2) * 0.24).toFixed(2) + ')';
+              ctx.lineWidth = r === 12 ? 1.5 : 0.9;
+              for (var x = 0; x <= 50; x++) {
+                var nx = x / 50;
+                var d = Math.hypot(nx - st.mx, ny - st.my);
+                var lift = Math.max(0, 1 - d * 2.4) * (st.hover ? 36 : 12);
+                var py = baseY + Math.sin(nx * 6.5 + t + ny * 2.8) * 18 - lift;
                 if (x === 0) ctx.moveTo(nx * w, py);
                 else ctx.lineTo(nx * w, py);
               }
               ctx.stroke();
             }
-          } else if (type === 'typegrid') {
-            /* 02: Kinetic Swiss Grid Matrix */
-            var cols = 10, rows = 6;
-            var cw = w / cols, ch = h / rows;
-            for (var r = 0; r < rows; r++) {
-              for (var c = 0; c < cols; c++) {
-                var cx = (c + 0.5) * cw;
-                var cy = (r + 0.5) * ch;
-                var d = Math.hypot((c + 0.5) / cols - state.mx, (r + 0.5) / rows - state.my);
-                var scale = Math.max(0.25, Math.min(1, 0.4 + Math.sin(t + c * 0.4 + r * 0.6) * 0.3 + (state.hover ? Math.max(0, 0.7 - d) : 0)));
-                ctx.strokeStyle = d < 0.22 && state.hover ? 'rgba(167, 139, 250, 0.9)' : 'rgba(236, 234, 228, 0.22)';
+          } else if (scene === 'gridtype') {
+            var cols = 10, rowsG = 6, cw = w / cols, ch = h / rowsG;
+            for (var gy = 0; gy < rowsG; gy++) {
+              for (var gx = 0; gx < cols; gx++) {
+                var cx = (gx + 0.5) * cw, cy = (gy + 0.5) * ch;
+                var dist = Math.hypot((gx + 0.5) / cols - st.mx, (gy + 0.5) / rowsG - st.my);
+                var sc = Math.max(0.24, Math.min(1, 0.42 + Math.sin(t + gx * 0.45 + gy * 0.55) * 0.3 + (st.hover ? Math.max(0, 0.7 - dist) : 0)));
+                var bw = cw * 0.64 * sc, bh = ch * 0.64 * sc;
+                ctx.strokeStyle = dist < 0.24 && st.hover ? 'rgba(167, 139, 250, 0.92)' : 'rgba(236, 234, 228, 0.22)';
                 ctx.lineWidth = 1;
-                var bw = cw * 0.62 * scale;
-                var bh = ch * 0.62 * scale;
                 ctx.strokeRect(cx - bw / 2, cy - bh / 2, bw, bh);
-                if ((r + c) % 4 === 0) {
-                  ctx.fillStyle = 'rgba(139, 92, 246, 0.22)';
+                if ((gx + gy) % 5 === 0) {
+                  ctx.fillStyle = 'rgba(139, 92, 246, 0.2)';
                   ctx.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
                 }
               }
             }
-          } else if (type === 'waveform') {
-            /* 03: Nocturne Harmonic Signal */
-            var bars = 56;
-            var gap = w / (bars + 4);
+          } else if (scene === 'spectrum') {
+            var bars = 58, step = w / (bars + 4);
             for (var b = 0; b < bars; b++) {
               var nb = b / bars;
-              var distM = Math.abs(nb - state.mx);
-              var boost = state.hover ? Math.max(0, 1 - distM * 3.5) * 0.45 : 0;
-              var amp = (0.14 + Math.abs(Math.sin(t * 1.7 + b * 0.24) * Math.cos(t * 0.7 - b * 0.11)) * 0.55 + boost) * h * 0.68;
-              var bx = (b + 2) * gap;
-              ctx.fillStyle = distM < 0.12 && state.hover ? '#a78bfa' : 'rgba(236, 234, 228, 0.45)';
-              ctx.fillRect(bx, h / 2 - amp / 2, Math.max(1.5, gap * 0.36), amp);
+              var dm = Math.abs(nb - st.mx);
+              var boost = st.hover ? Math.max(0, 1 - dm * 3.4) * 0.45 : 0;
+              var amp = (0.14 + Math.abs(Math.sin(t * 1.7 + b * 0.23) * Math.cos(t * 0.7 - b * 0.12)) * 0.54 + boost) * h * 0.68;
+              ctx.fillStyle = dm < 0.12 && st.hover ? '#a78bfa' : 'rgba(236, 234, 228, 0.42)';
+              ctx.fillRect((b + 2) * step, h / 2 - amp / 2, Math.max(1.5, step * 0.35), amp);
             }
-            ctx.strokeStyle = 'rgba(139, 92, 246, 0.35)';
+            ctx.strokeStyle = 'rgba(139, 92, 246, 0.36)';
             ctx.beginPath();
             ctx.moveTo(0, h / 2);
             ctx.lineTo(w, h / 2);
             ctx.stroke();
-          } else if (type === 'lattice') {
-            /* 04: Void Magnetic Coordinate Lattice */
-            var gxN = 12, gyN = 7;
-            for (var iy = 1; iy < gyN; iy++) {
-              for (var ix = 1; ix < gxN; ix++) {
-                var px = (ix / gxN) * w;
-                var py = (iy / gyN) * h;
-                var dx = state.mx * w - px;
-                var dy = state.my * h - py;
-                var angle = Math.atan2(dy, dx);
-                var proximity = Math.max(0, 1 - Math.hypot(dx, dy) / (w * 0.45));
-                var len = 10 + proximity * (state.hover ? 18 : 8);
+          } else if (scene === 'lattice') {
+            var nxL = 12, nyL = 7;
+            for (var iy = 1; iy < nyL; iy++) {
+              for (var ix = 1; ix < nxL; ix++) {
+                var px = (ix / nxL) * w, py = (iy / nyL) * h;
+                var dx = st.mx * w - px, dy = st.my * h - py;
+                var ang = Math.atan2(dy, dx);
+                var prox = Math.max(0, 1 - Math.hypot(dx, dy) / (w * 0.45));
+                var len = 10 + prox * (st.hover ? 18 : 8);
                 ctx.save();
                 ctx.translate(px, py);
-                ctx.rotate(state.hover ? angle : angle + Math.sin(t + ix * 0.3 + iy * 0.3) * 0.4);
-                ctx.strokeStyle = proximity > 0.5 && state.hover ? '#a78bfa' : 'rgba(236, 234, 228, 0.38)';
-                ctx.lineWidth = proximity > 0.5 ? 1.5 : 1;
+                ctx.rotate(st.hover ? ang : ang + Math.sin(t + ix * 0.3 + iy * 0.3) * 0.4);
+                ctx.strokeStyle = prox > 0.5 && st.hover ? '#a78bfa' : 'rgba(236, 234, 228, 0.38)';
+                ctx.lineWidth = prox > 0.5 ? 1.5 : 1;
                 ctx.beginPath();
-                ctx.moveTo(-len * 0.5, 0);
-                ctx.lineTo(len * 0.5, 0);
+                ctx.moveTo(-len / 2, 0);
+                ctx.lineTo(len / 2, 0);
                 ctx.stroke();
                 ctx.restore();
               }
             }
           }
 
-          if (!reduceMotion) {
-            requestAnimationFrame(loop);
-          } else {
-            state.running = false;
-          }
+          if (!reduce) requestAnimationFrame(draw);
+          else st.run = false;
         }
       });
 
       /* ---------------------------------------------------------
-         5. Cinematic Scroll Reveals (IntersectionObserver)
+         5. Scroll Reveals
          --------------------------------------------------------- */
-      var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-      if ('IntersectionObserver' in window && !reduceMotion) {
-        var revIo = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revIo.unobserve(entry.target);
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if ('IntersectionObserver' in window && !reduce) {
+        var rIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              rIo.unobserve(e.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(function (el) { revIo.observe(el); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        reveals.forEach(function (el) { rIo.observe(el); });
       } else {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
       /* ---------------------------------------------------------
-         6. Magnetic Buttons & Custom Cursor
+         6. Precision Cursor & Magnetic Controls
          --------------------------------------------------------- */
-      var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-      if (isFinePointer && !reduceMotion) {
+      if (window.matchMedia('(pointer: fine)').matches && !reduce) {
         var dot = document.getElementById('cursor-dot');
-        var ring = document.getElementById('cursor-ring');
-        var ringLabel = document.getElementById('cursor-label');
-        var cx = -100, cy = -100, rx = -100, ry = -100, active = false;
+        var reticle = document.getElementById('cursor-reticle');
+        var cText = document.getElementById('cursor-text');
+        var cx = -100, cy = -100, rx = -100, ry = -100, visible = false;
 
         document.addEventListener('pointermove', function (e) {
-          cx = e.clientX;
-          cy = e.clientY;
-          if (!active) {
-            active = true;
-            dot.style.opacity = '1';
-            ring.style.opacity = '1';
-          }
+          cx = e.clientX; cy = e.clientY;
+          if (!visible) { visible = true; dot.style.opacity = '1'; reticle.style.opacity = '1'; }
         }, { passive: true });
 
         document.addEventListener('pointerleave', function () {
-          active = false;
-          dot.style.opacity = '0';
-          ring.style.opacity = '0';
+          visible = false; dot.style.opacity = '0'; reticle.style.opacity = '0';
         });
 
-        function tickCursor() {
+        (function tick() {
           rx += (cx - rx) * 0.18;
           ry += (cy - ry) * 0.18;
-          dot.style.transform = 'translate(' + cx + 'px, ' + cy + 'px) translate(-50%, -50%)';
-          ring.style.transform = 'translate(' + rx.toFixed(1) + 'px, ' + ry.toFixed(1) + 'px) translate(-50%, -50%)';
-          requestAnimationFrame(tickCursor);
-        }
-        requestAnimationFrame(tickCursor);
+          dot.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+          reticle.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
+          requestAnimationFrame(tick);
+        })();
 
         Array.prototype.slice.call(document.querySelectorAll('[data-cursor]')).forEach(function (el) {
           el.addEventListener('pointerenter', function () {
-            var lbl = el.getAttribute('data-cursor') || '';
-            ringLabel.textContent = lbl;
-            ring.classList.add(lbl === 'INTERACT' ? 'is-preview' : 'is-active');
+            var t = el.getAttribute('data-cursor') || '';
+            cText.textContent = t;
+            reticle.classList.add(t === 'INTERACT' ? 'is-stage' : 'is-active');
           });
           el.addEventListener('pointerleave', function () {
-            ringLabel.textContent = '';
-            ring.classList.remove('is-active', 'is-preview');
+            cText.textContent = '';
+            reticle.classList.remove('is-active', 'is-stage');
           });
         });
 
-        /* Magnetic Pull on Buttons & Nav Links */
         Array.prototype.slice.call(document.querySelectorAll('[data-magnetic]')).forEach(function (el) {
           el.addEventListener('pointermove', function (e) {
             var r = el.getBoundingClientRect();
             var mx = (e.clientX - r.left - r.width / 2) * 0.22;
             var my = (e.clientY - r.top - r.height / 2) * 0.22;
-            el.style.transform = 'translate3d(' + mx.toFixed(1) + 'px, ' + my.toFixed(1) + 'px, 0)';
+            el.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
           });
-          el.addEventListener('pointerleave', function () {
-            el.style.transform = '';
-          });
+          el.addEventListener('pointerleave', function () { el.style.transform = ''; });
         });
       }
     })();
