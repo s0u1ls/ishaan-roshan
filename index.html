@@ -190,17 +190,20 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 70;
+      z-index: 80;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 22px var(--pad-x);
+      padding: 20px var(--pad-x);
+      background: rgba(7, 7, 7, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid transparent;
       transition: background 0.35s ease, border-color 0.35s ease, padding 0.35s var(--ease-expo);
     }
 
     .topbar.is-scrolled {
-      background: rgba(7, 7, 7, 0.9);
+      background: rgba(7, 7, 7, 0.98);
       border-bottom-color: var(--border);
       padding-top: 14px;
       padding-bottom: 14px;
@@ -277,15 +280,15 @@
     .nav-item:hover { color: var(--fg); }
     .nav-item:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    /* HeroCraft Pinned 360° Artifact (mode="fixed", stop-before="#craft") */
+    /* HeroCraft Pinned 360° Artifact (mode="fixed", stop-before="#work") */
     herocraft-artifact {
       position: fixed;
-      right: clamp(16px, 4vw, 60px);
-      bottom: 10vh;
-      z-index: 35;
+      right: clamp(20px, 4.5vw, 68px);
+      bottom: 20vh;
+      z-index: 5;
       pointer-events: none;
       display: block;
-      transition: opacity 0.4s ease;
+      will-change: transform, opacity;
     }
 
     /* ACT I: HERO */
@@ -369,7 +372,7 @@
       gap: 12px;
       margin-bottom: 20px;
       opacity: 0;
-      animation: dcBlurUp 0.9s var(--ease-expo) 0.08s forwards;
+      animation: dcBlurUp 0.72s var(--ease-expo) 0.04s forwards;
     }
 
     .hero__eyebrow::before {
@@ -382,11 +385,12 @@
     .hero__title {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(3.5rem, 11.2vw, 11.4rem);
-      line-height: 0.86;
-      letter-spacing: -0.048em;
+      font-size: clamp(2.4rem, 10.2vw, 11rem);
+      line-height: 0.87;
+      letter-spacing: -0.045em;
       text-transform: uppercase;
       color: var(--fg);
+      max-width: 100%;
     }
 
     .hero__row {
@@ -396,27 +400,27 @@
     }
 
     .hero__row--shifted {
-      padding-left: clamp(0px, 7.5vw, 130px);
+      padding-left: clamp(0px, 7.2vw, 124px);
     }
 
     .hero__word {
       display: inline-block;
-      animation: dcWord 0.95s var(--ease-expo) both;
+      animation: dcWord 0.78s var(--ease-expo) both;
     }
 
-    .hero__word--1 { animation-delay: 0.14s; }
-    .hero__word--2 { animation-delay: 0.26s; }
+    .hero__word--1 { animation-delay: 0.08s; }
+    .hero__word--2 { animation-delay: 0.18s; }
 
     .hero__serif-tag {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
       text-transform: lowercase;
-      font-size: clamp(1.9rem, 4.4vw, 4.3rem);
+      font-size: clamp(1.55rem, 4.2vw, 4.2rem);
       letter-spacing: -0.02em;
       color: var(--fg-muted);
-      margin-left: clamp(10px, 1.8vw, 28px);
-      animation: dcBlurUp 1s var(--ease-expo) 0.44s both;
+      margin-left: clamp(8px, 1.8vw, 28px);
+      animation: dcBlurUp 0.82s var(--ease-expo) 0.28s both;
     }
 
     @keyframes dcBlurUp {
@@ -440,7 +444,7 @@
       align-items: end;
       border-top: 1px solid var(--border);
       padding-top: 22px;
-      animation: dcBlurUp 1s var(--ease-expo) 0.52s both;
+      animation: dcBlurUp 0.85s var(--ease-expo) 0.34s both;
     }
 
     .hero__bio {
@@ -809,6 +813,35 @@
       font-weight: 300;
       line-height: 1.65;
       max-width: 42ch;
+      margin-bottom: 28px;
+    }
+
+    .craft-blueprint {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .craft-blueprint canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .craft-blueprint__label {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      pointer-events: none;
     }
 
     .craft-rows {
@@ -994,7 +1027,7 @@
       .topbar { grid-template-columns: 1fr auto; }
       .topbar__telemetry { display: none; }
       .hero__stage { max-width: 100%; }
-      herocraft-artifact { opacity: 0.35; right: 12px; bottom: 16vh; }
+      herocraft-artifact { opacity: 0.35; right: 12px; bottom: 18vh; }
       .hero__footer { grid-template-columns: 1fr; gap: 20px; }
       .showcase, .showcase--flip { grid-template-columns: 1fr; }
       .showcase__visual, .showcase__body,
@@ -1007,12 +1040,25 @@
       .connect__matrix { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 768px) {
+      .hero__row--shifted { padding-left: 0; }
+      .hero__serif-tag { display: block; margin-left: 0; margin-top: 8px; }
+    }
+
     @media (max-width: 640px) {
       herocraft-artifact { display: none; }
       .hero__header-grid { grid-template-columns: 1fr 1fr; }
       .meta-cell--center { display: none; }
       .band__head { grid-template-columns: 1fr; gap: 8px; }
       .band__sub { text-align: left; }
+      .horizon-seam {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 6px;
+        height: 120px;
+      }
+      .horizon-seam__label { font-size: 9.5px; white-space: nowrap; }
       .craft-row { grid-template-columns: 42px 1fr; }
       .craft-row__tag { grid-column: 2; }
       .connect__matrix { grid-template-columns: 1fr; }
@@ -1037,8 +1083,8 @@
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true"><span id="cursor-text"></span></div>
 
-  <!-- HeroCraft Pinned 360° Scroll-Driven Artifact (parks above #craft) -->
-  <herocraft-artifact mode="fixed" size="min(34vh, 260px)" bottom="14vh" stop-before="#craft" gap="36" aria-hidden="true"></herocraft-artifact>
+  <!-- HeroCraft Pinned 360° Scroll-Driven Artifact (parks above #work) -->
+  <herocraft-artifact mode="fixed" size="min(36vh, 290px)" bottom="20vh" stop-before="#work" gap="48" aria-hidden="true"></herocraft-artifact>
 
   <!-- Minimal Fixed Topbar -->
   <header class="topbar" id="topbar">
@@ -1278,6 +1324,10 @@
           <p class="craft-copy">
             Built away from recycled templates—combining editorial pacing, responsive engineering, and real-time browser graphics so the work speaks with clarity on every viewport.
           </p>
+          <div class="craft-blueprint" aria-hidden="true">
+            <canvas id="craft-blueprint-canvas"></canvas>
+            <span class="craft-blueprint__label">HEROCRAFT // KINETIC WIREFRAME</span>
+          </div>
         </div>
 
         <div class="craft-rows">
@@ -1427,12 +1477,12 @@
             };
 
             var stopScroll = function (top) {
-              var sel = this.getAttribute('stop-before') || '#craft';
+              var sel = this.getAttribute('stop-before') || '#work';
               var target = document.querySelector(sel);
               if (!target) {
                 return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
               }
-              var gap = parseFloat(this.getAttribute('gap') || '32');
+              var gap = parseFloat(this.getAttribute('gap') || '40');
               var b = parseFloat(getComputedStyle(this).bottom) || 0;
               var targetTopDoc = target.getBoundingClientRect().top + top;
               return Math.max(1, targetTopDoc - gap - window.innerHeight + b);
@@ -1519,8 +1569,6 @@
               ctx.restore();
             };
 
-            var hudDeg = document.getElementById('hud-deg');
-
             var update = function () {
               queued = false;
               resize();
@@ -1530,11 +1578,9 @@
                 var stop = stopScroll(top);
                 p = Math.max(0, Math.min(1, top / stop));
                 var overshoot = Math.max(0, top - stop);
-                this.style.transform = 'translateY(' + (-overshoot) + 'px)';
-              }
-              if (hudDeg) {
-                var deg = Math.round(p * 360);
-                hudDeg.textContent = String(deg).padStart(3, '0') + '°';
+                var fadeOut = Math.max(0, 1 - overshoot / 220);
+                this.style.transform = 'translate3d(0,' + (-overshoot).toFixed(1) + 'px,0)';
+                this.style.opacity = overshoot > 0 ? fadeOut.toFixed(3) : '';
               }
               paint(p);
             }.bind(this);
@@ -1570,6 +1616,7 @@
       var topbar = document.getElementById('topbar');
       var scrollBar = document.getElementById('scroll-bar');
       var scrollPct = document.getElementById('scroll-pct');
+      var hudDeg = document.getElementById('hud-deg');
       var headline = document.getElementById('hero-headline');
       var words = headline ? Array.prototype.slice.call(headline.querySelectorAll('.hero__word')) : [];
       var chars = [];
@@ -1601,6 +1648,7 @@
 
         if (scrollBar) scrollBar.style.width = (pct * 100).toFixed(2) + '%';
         if (scrollPct) scrollPct.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
+        if (hudDeg) hudDeg.textContent = String(Math.round(pct * 360)).padStart(3, '0') + '°';
         if (topbar) topbar.classList.toggle('is-scrolled', top > 36);
 
         /* HeroCraft letter-by-letter exit */
@@ -1909,6 +1957,59 @@
           });
           el.addEventListener('pointerleave', function () { el.style.transform = ''; });
         });
+      }
+
+      /* ---------------------------------------------------------
+         7. Craft Sticky Blueprint Orbit Canvas
+         --------------------------------------------------------- */
+      var bpCanvas = document.getElementById('craft-blueprint-canvas');
+      if (bpCanvas) {
+        var bpCtx = bpCanvas.getContext('2d');
+        var bpW = 1, bpH = 1, bpVis = false, bpRun = false, bpT = 0;
+
+        function sizeBp() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var r = bpCanvas.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          bpW = r.width; bpH = r.height;
+          bpCanvas.width = Math.round(bpW * dpr);
+          bpCanvas.height = Math.round(bpH * dpr);
+          bpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', sizeBp, { passive: true });
+        sizeBp();
+
+        var bpIo = new IntersectionObserver(function (entries) {
+          bpVis = entries[0].isIntersecting;
+          if (bpVis && !bpRun) { bpRun = true; drawBp(); }
+        }, { threshold: 0.05 });
+        bpIo.observe(bpCanvas);
+
+        function drawBp() {
+          if (!bpVis && !reduce) { bpRun = false; return; }
+          bpT += 0.015;
+          bpCtx.fillStyle = '#0b0b0d';
+          bpCtx.fillRect(0, 0, bpW, bpH);
+          bpCtx.strokeStyle = 'rgba(236, 234, 228, 0.07)';
+          bpCtx.lineWidth = 1;
+          for (var gx = 1; gx < 6; gx++) {
+            bpCtx.beginPath(); bpCtx.moveTo((bpW / 6) * gx, 0); bpCtx.lineTo((bpW / 6) * gx, bpH); bpCtx.stroke();
+          }
+          for (var gy = 1; gy < 4; gy++) {
+            bpCtx.beginPath(); bpCtx.moveTo(0, (bpH / 4) * gy); bpCtx.lineTo(bpW, (bpH / 4) * gy); bpCtx.stroke();
+          }
+          var cx = bpW / 2, cy = bpH / 2, rad = Math.min(bpW, bpH) * 0.34;
+          bpCtx.strokeStyle = 'rgba(236, 234, 228, 0.3)';
+          bpCtx.beginPath(); bpCtx.ellipse(cx, cy, rad * 1.4, rad * 0.55, 0.22, 0, Math.PI * 2); bpCtx.stroke();
+          bpCtx.strokeStyle = '#a78bfa';
+          bpCtx.beginPath(); bpCtx.ellipse(cx, cy, rad * 1.4, rad * 0.55, -0.22, bpT, bpT + Math.PI * 1.35); bpCtx.stroke();
+          bpCtx.fillStyle = '#a78bfa';
+          bpCtx.beginPath();
+          bpCtx.arc(cx + Math.cos(bpT) * rad * 0.9, cy + Math.sin(bpT) * rad * 0.4, 3, 0, Math.PI * 2);
+          bpCtx.fill();
+          if (!reduce) requestAnimationFrame(drawBp);
+          else bpRun = false;
+        }
       }
     })();
   </script>
