@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishaan Roshan</title>
+  <meta name="description" content="Official personal website of Ishaan Roshan. Connect, explore projects, and learn more about Ishaan Roshan." />
+  <meta name="author" content="Ishaan Roshan" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Ishaan Roshan" />
+  <meta property="og:description" content="Official personal website of Ishaan Roshan." />
+  <meta property="profile:first_name" content="Ishaan" />
+  <meta property="profile:last_name" content="Roshan" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ishaan Roshan" />
+  <meta name="twitter:description" content="Official personal website of Ishaan Roshan." />
+
+  <!-- Structured Data (JSON-LD) for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ishaan Roshan",
+    "url": "https://ishaanroshan.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/ishaan-roshan",
+      "https://github.com/ishaanroshan",
+      "https://x.com/ishaanroshan"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    main {
+      max-width: 640px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .links a {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .links a:hover {
+      background: rgba(56, 189, 248, 0.2);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ishaan Roshan</h1>
+      <div class="tagline">Personal Website</div>
+    </header>
+
+    <section>
+      <p>
+        Hi, I'm <strong>Ishaan Roshan</strong>. Welcome to my official page on the web.
+        You can find my work, projects, and social profiles below.
+      </p>
+    </section>
+
+    <section>
+      <h2>Connect</h2>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/ishaan-roshan" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/ishaanroshan" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a href="https://x.com/ishaanroshan" target="_blank" rel="me noopener noreferrer">X (Twitter)</a>
+        <a href="mailto:hello@ishaanroshan.com">Email</a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Ishaan Roshan
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
